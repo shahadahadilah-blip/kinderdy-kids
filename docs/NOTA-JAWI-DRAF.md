@@ -1,5 +1,9 @@
 # NOTA JAWI — DRAF (belum masuk app)
 
+> **Kemas kini 27 Nov 2026:** kandungan lembaran ini sudah diintegrasikan sebagai
+> 6 kad nota dalam topik `jawi-asas` (`src/data/jawiNotes.ts`). Item `[?]` masih
+> ditanda “semak guru” dalam kad. Lihat `docs/QC-KAD-JAWI.md`.
+
 Sumber: gambar lembaran nota Jawi yang diberi Syahmi (23 Nov 2026).
 Status: **DRAF untuk semakan** — beberapa ejaan Jawi dalam gambar tidak jelas; ditanda `[?]`.
 Jangan masukkan ke app sebelum item bertanda `[?]` disahkan.
