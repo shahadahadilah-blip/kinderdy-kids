@@ -28,6 +28,9 @@ Nota asal guru dikekalkan dalam setiap kad melalui panel **“Nota asal”** (bo
 - **Pedas = ڤدس** dan **paku = ڤاکو** (kaf standard U+06A9 ک, bukan U+0643 ك) — disemak dan dimasukkan dalam kad + latihan.
 - **Emak = امق**, emas = امس, enam = انم — ikut nota asal.
 - **Sambal/sembab**: lembaran asal tidak jelas → contoh ditanda `semak guru` (bukan dibuang).
+- **Cili = چيلي** (ca U+0686). Lembaran asal tulis جيلي (jim) — itu dibaca “jili”; kad dibetulkan, dan petikan asal dalam panel “Nota asal” dikekalkan dengan penanda semak guru.
+- **ث (sa)**: contoh ثلاث / “salasa” ialah kata Arab, bukan kata Melayu → jubin huruf dan contoh ditanda `semak guru` (sama seperti baris digraf th).
+- Ayat kod Unicode **U+06A9 / U+0643 dibuang daripada kad** (bidi rosak, tiada makna untuk murid); dapatan kaf kekal di dokumen ini sahaja.
 
 ## Latihan & TTS
 

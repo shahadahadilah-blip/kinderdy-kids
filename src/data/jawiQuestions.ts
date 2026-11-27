@@ -109,7 +109,7 @@ export const JAWI_QUESTIONS: JawiQuestionRecord[] = [
     id: 'JW-013', subject: 'Pendidikan Islam', topic: 'Jawi', year: 2, gameType: 'spell', difficulty: 2,
     rumi: 'paku', jawi: 'ڤاکو', letters: ['ڤ', 'ا', 'ک', 'و'],
     options: ['ڤکو', 'ڤاکو', 'ڤاکا'], answer: 1,
-    explanation: 'PAKU dieja ڤ ا ک و — ڤاکو. pa-ku dua-dua suku kata terbuka, jadi vokal a ditulis dengan alif. Kaf standard ک (U+06A9).',
+    explanation: 'PAKU dieja ڤ ا ک و — ڤاکو. pa-ku dua-dua suku kata terbuka, jadi kedua-dua vokal ditulis.',
     audio: { word: 'paku' }, reviewStatus: 'pending_human', source: 'Nota asas Jawi (DBP, perlu semakan guru)',
   },
   {

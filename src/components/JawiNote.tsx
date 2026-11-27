@@ -35,6 +35,7 @@ const ASAL: Record<JawiCardId, string[]> = {
   kv: [
     'Suku kata terbuka (KV): konsonan + vokal.',
     'a → mara = مارا · i → cili = جيلي · u/o → buku = بوکو، kopi = کوڤي · e taling → kereta = کريتا.',
+    'Semak guru: lembaran asal tulis “cili” dengan jim (جيلي); ejaan betul guna ca (چيلي) — kad sudah dibetulkan.',
   ],
   kvk: [
     'Suku kata tertutup KVK, vokal a: pedas = ڤدس، sembab = (tidak jelas).',
@@ -110,8 +111,8 @@ function AlphabetCard() {
           <button
             key={l.ch}
             role="listitem"
-            className={`jnote-tile ${l.join} ${l.group} ${sel === l.ch ? 'is-sel' : ''}`}
-            aria-label={`${l.name}, bunyi ${l.rumi}`}
+            className={`jnote-tile ${l.join} ${l.group} ${l.kabur ? 'is-kabur' : ''} ${sel === l.ch ? 'is-sel' : ''}`}
+            aria-label={`${l.name}, bunyi ${l.rumi}${l.kabur ? ', contoh perlu semakan guru' : ''}`}
             onClick={() => {
               haptic(6)
               audio.speak(l.name)
@@ -120,6 +121,7 @@ function AlphabetCard() {
             style={{ animationDelay: `${Math.min(i, 20) * 18}ms` }}
           >
             <span className="jnote-glyph">{l.ch}</span>
+            {l.kabur && <span className="jnote-flag" aria-hidden="true">✎</span>}
             <span className="jnote-name">{l.name}</span>
           </button>
         ))}
@@ -137,6 +139,7 @@ function AlphabetCard() {
               <div className="jnote-detail-contoh" dir="rtl">
                 {picked.contoh} <span dir="ltr">({picked.contohRumi})</span>
               </div>
+              {picked.kabur && <div><Kabur>contoh pinjaman Arab — semak guru</Kabur></div>}
             </div>
           </>
         ) : (
@@ -254,7 +257,7 @@ function SyllableCard({ items, kind }: { items: JawiSyllable[]; kind: 'kv' | 'kv
         <div className="jnote-formula pastel-mint">
           <b>KV</b> = konsonan + vokal → vokal ditulis penuh
           <div className="jnote-formula-row"><span>ڤا</span><span>کو</span></div>
-          <small>paku · pa-ku: dua-dua suku kata terbuka. Kaf standard <Ar>ک</Ar> (U+06A9), bukan <Ar>ك</Ar> (U+0643).</small>
+          <small>paku · pa-ku: dua-dua suku kata terbuka, jadi kedua-dua vokal ditulis.</small>
         </div>
       ) : (
         <div className="jnote-formula pastel-peach">

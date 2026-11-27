@@ -110,6 +110,12 @@
 .jnote-tile.khas { background: #fff8e0; }
 .jnote-tile.left { border-color: #f7d9a4; }
 .jnote-tile.none { border-color: #f7c3ce; background: #fff0f3; }
+.jnote-tile { position: relative; }
+.jnote-tile.is-kabur { border-color: #f3c78e; border-style: dashed; }
+.jnote-flag {
+  position: absolute; top: 1px; right: 3px;
+  font-size: 8px; line-height: 1; color: #b8791f; opacity: .9;
+}
 .jnote-glyph {
   font-family: 'Noto Naskh Arabic', 'Scheherazade New', 'Geeza Pro', serif;
   font-size: 22px; line-height: 1.5; font-weight: 600; color: #221c44;

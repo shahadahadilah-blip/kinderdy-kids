@@ -22,6 +22,8 @@ export type JawiLetter = {
   group: 'arab' | 'melayu' | 'khas'
   contoh?: string
   contohRumi?: string
+  /** contoh tidak jelas / belum disahkan — tandakan "semak guru" */
+  kabur?: boolean
 }
 
 /** 37 huruf — susunan pengajaran (bukan susunan abjad Arab). */
@@ -30,7 +32,7 @@ export const JAWI_37: JawiLetter[] = [
   { ch: 'ب', name: 'ba', rumi: 'b', join: 'both', group: 'arab', contoh: 'بوکو', contohRumi: 'buku' },
   { ch: 'ت', name: 'ta', rumi: 't', join: 'both', group: 'arab', contoh: 'تاڠن', contohRumi: 'tangan' },
   { ch: 'ة', name: 'ta marbutah', rumi: 't / h', join: 'left', group: 'khas', contoh: 'جمعة', contohRumi: 'Jumaat' },
-  { ch: 'ث', name: 'sa', rumi: 's', join: 'both', group: 'arab', contoh: 'ثلاث', contohRumi: 'salasa' },
+  { ch: 'ث', name: 'sa', rumi: 's', join: 'both', group: 'arab', contoh: 'ثلاث', contohRumi: 'salasa', kabur: true },
   { ch: 'ج', name: 'jim', rumi: 'j', join: 'both', group: 'arab', contoh: 'جالن', contohRumi: 'jalan' },
   { ch: 'چ', name: 'ca', rumi: 'c', join: 'both', group: 'melayu', contoh: 'چاون', contohRumi: 'cawan' },
   { ch: 'ح', name: 'ha pedas', rumi: 'h', join: 'both', group: 'arab', contoh: 'حيوان', contohRumi: 'haiwan' },
@@ -104,7 +106,7 @@ export type JawiSyllable = {
 /** KV — suku kata terbuka: konsonan + vokal, tiada konsonan selepas vokal. */
 export const JAWI_KV: JawiSyllable[] = [
   { rumi: 'mara', jawi: 'مارا', suku: 'ma-ra · KV + KV', catatan: 'vokal a ditulis dengan alif' },
-  { rumi: 'cili', jawi: 'جيلي', suku: 'ci-li · KV + KV', catatan: 'vokal i ditulis dengan ya' },
+  { rumi: 'cili', jawi: 'چيلي', suku: 'ci-li · KV + KV', catatan: 'vokal i ditulis dengan ya' },
   { rumi: 'buku', jawi: 'بوکو', suku: 'bu-ku · KV + KV', catatan: 'vokal u ditulis dengan wau' },
   { rumi: 'kopi', jawi: 'کوڤي', suku: 'ko-pi · KV + KV', catatan: 'o dan i ditulis penuh' },
   { rumi: 'kereta', jawi: 'کريتا', suku: 'ke-re-ta · KV + KV + KV', catatan: 'e pepet tidak ditulis, e taling ditulis dengan ya' },
