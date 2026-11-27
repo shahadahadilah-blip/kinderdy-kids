@@ -33,11 +33,12 @@ const TRACKS: Record<TrackId, Track> = {
 const hz = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12)
 
 export const LETTER_NAMES: Record<string, string> = {
-  'ا': 'alif', 'ب': 'ba', 'ت': 'ta', 'ث': 'tha', 'ج': 'jim', 'ح': 'ha', 'خ': 'kha',
-  'د': 'dal', 'ذ': 'dzal', 'ر': 'ra', 'ز': 'zai', 'س': 'sin', 'ش': 'syin', 'ص': 'sod',
-  'ض': 'dhod', 'ط': 'to', 'ظ': 'zo', 'ع': 'ain', 'غ': 'ghain', 'ڤ': 'pa', 'ق': 'qaf',
-  'ک': 'kaf', 'ݢ': 'ga', 'ل': 'lam', 'م': 'mim', 'ن': 'nun', 'و': 'wau', 'ۏ': 'va',
-  'ه': 'ha', 'ي': 'ya', 'ڠ': 'nga', 'ڽ': 'nya', 'چ': 'ca',
+  'ا': 'alif', 'ب': 'ba', 'ت': 'ta', 'ة': 'ta marbutah', 'ث': 'sa', 'ج': 'jim', 'چ': 'ca',
+  'ح': 'ha pedas', 'خ': 'kha', 'د': 'dal', 'ذ': 'zal', 'ر': 'ra', 'ز': 'zai', 'س': 'sin',
+  'ش': 'syin', 'ص': 'sad', 'ض': 'dad', 'ط': 'to', 'ظ': 'zo', 'ع': 'ain', 'غ': 'ghain',
+  'ڠ': 'nga', 'ف': 'fa', 'ڤ': 'pa', 'ق': 'qaf', 'ک': 'kaf', 'ݢ': 'ga', 'ل': 'lam',
+  'م': 'mim', 'ن': 'nun', 'و': 'wau', 'ۏ': 'va', 'ه': 'ha simpul', 'ء': 'hamzah',
+  'ي': 'ya', 'ى': 'ye', 'ڽ': 'nya',
 }
 
 class KinderdyAudio {

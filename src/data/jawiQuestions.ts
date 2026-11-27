@@ -105,6 +105,32 @@ export const JAWI_QUESTIONS: JawiQuestionRecord[] = [
     answer: 0, explanation: 'NYAMUK dieja ڽ + ا + م + و + ک → ڽاموک.',
     audio: { word: 'nyamuk' }, reviewStatus: 'pending_human',
   },
+  {
+    id: 'JW-013', subject: 'Pendidikan Islam', topic: 'Jawi', year: 2, gameType: 'spell', difficulty: 2,
+    rumi: 'paku', jawi: 'ڤاکو', letters: ['ڤ', 'ا', 'ک', 'و'],
+    options: ['ڤکو', 'ڤاکو', 'ڤاکا'], answer: 1,
+    explanation: 'PAKU dieja ڤ ا ک و — ڤاکو. pa-ku dua-dua suku kata terbuka, jadi vokal a ditulis dengan alif. Kaf standard ک (U+06A9).',
+    audio: { word: 'paku' }, reviewStatus: 'pending_human', source: 'Nota asas Jawi (DBP, perlu semakan guru)',
+  },
+  {
+    id: 'JW-014', subject: 'Pendidikan Islam', topic: 'Jawi', year: 2, gameType: 'spell', difficulty: 3,
+    rumi: 'pedas', jawi: 'ڤدس', letters: ['ڤ', 'د', 'س'],
+    options: ['ڤدس', 'ڤادس', 'ڤيدس'], answer: 0,
+    explanation: 'PEDAS dieja ڤ د س — ڤدس. E pepet dibuang; vokal a pada suku kata tertutup “das” tidak ditulis.',
+    audio: { word: 'pedas' }, reviewStatus: 'pending_human', source: 'Nota asas Jawi (DBP, perlu semakan guru)',
+  },
+  {
+    id: 'JW-015', subject: 'Pendidikan Islam', topic: 'Jawi', year: 2, gameType: 'join', difficulty: 2,
+    rumi: 'emak', jawi: 'امق', letters: ['ا', 'م', 'ق'],
+    answer: 0, explanation: 'EMAK dieja ا + م + ق → امق. E pepet di awal ditulis dengan alif.',
+    audio: { word: 'emak' }, reviewStatus: 'pending_human',
+  },
+  {
+    id: 'JW-016', subject: 'Pendidikan Islam', topic: 'Jawi', year: 2, gameType: 'split', difficulty: 3,
+    rumi: 'tendang', jawi: 'تندڠ', letters: ['ت', 'ن', 'د', 'ڠ'],
+    answer: 0, explanation: 'TENDANG dieja ت + ن + د + ڠ. “ng” ialah huruf ڠ.',
+    audio: { word: 'tendang' }, reviewStatus: 'pending_human',
+  },
 ]
 
 export const byJawiGame = (t: JawiGameType) => JAWI_QUESTIONS.filter((q) => q.gameType === t)

@@ -18,6 +18,8 @@ export type NoteBlock =
   | { kind: 'count'; title: string; body: string; emoji: string; n: number }
   | { kind: 'sum'; title: string; body: string; a: number; b: number; op: '+' | '-'; emoji: string }
   | { kind: 'clock'; title: string; body: string; hour: number; minute: number }
+  /** kad nota Jawi (potret 390px) — kandungan dalam src/data/jawiNotes.ts */
+  | { kind: 'jawiCard'; card: 'alphabet' | 'digraph' | 'epepet' | 'kv' | 'kvk' | 'map'; title: string; body: string }
 
 export type QKind = 'mc' | 'count' | 'arrange' | 'match' | 'jawiSplit' | 'jawiJoin' | 'jawiSpell'
 

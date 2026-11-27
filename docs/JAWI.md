@@ -79,7 +79,22 @@ jadi penambahan ribuan soalan tidak memerlukan perubahan kod.
 - Sebutan **perkataan** (Rumi) pada butang 🔊.
 - **Belum ada** rakaman suara Jawi sebenar; suara sistem belum disemak sebutannya. Jangan terbitkan audio AI tanpa semakan manusia.
 
-### Konfigurasi
+### Kemas kini v1.7 — kad nota Jawi
+
+Topik **Asas Tulisan Jawi** kini guna 6 kad potret (390px) yang boleh diketuk:
+
+1. 37 Huruf Jawi — jubin huruf berwarna ikut kategori sambungan, ketuk untuk sebut nama + contoh.
+2. Huruf Digraf — ng ڠ, ny ڽ, sy ش (+ kh, gh, th, dh).
+3. E Pepet — tiada huruf khas; awal guna alif, tengah tidak ditulis.
+4. Suku Kata Terbuka (KV) — termasuk paku = ڤاکو.
+5. Suku Kata Tertutup (KVK) — termasuk pedas = ڤدس; contoh kabur ditanda “semak guru”.
+6. Peta Minda Jawi — boleh zoom (butang, cubit dua jari, seret).
+
+Semua nota asal guru kekal dalam panel **“Nota asal”** pada setiap kad.
+Kandungan: `src/data/jawiNotes.ts` · Komponen: `src/components/JawiNote.tsx` · Gaya: `src/styles/jawi-notes.css`.
+Laporan QC penuh: `docs/QC-KAD-JAWI.md`. **Belum diterbitkan** — menunggu semakan guru.
+
+## Konfigurasi
 Bilangan soalan per level di `G.jawiSpell([4,5,6])`, `G.jawiSplit([3,4,4])`,
 `G.jawiJoin([3,4,4])`, `G.master([5,6,8])` dalam `src/data/curriculum.ts`.
 Nilai ganjaran di `REWARDS` (`src/config.ts`).

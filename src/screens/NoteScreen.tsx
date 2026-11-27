@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { NoteBlock, Topic } from '../types'
 import { Mascot, type Mood } from '../components/Mascot'
+import { JawiNoteCard } from '../components/JawiNote'
 import { ProgressBar, TopBar } from '../components/ui'
 import { audio } from '../lib/audio'
 import { haptic } from '../lib/fx'
@@ -102,7 +103,10 @@ const speakText = (b: NoteBlock) => {
 }
 
 export function NoteScreen({ topic, onBack, onGame, onDone }: { topic: Topic; onBack: () => void; onGame: () => void; onDone: () => void }) {
-  const [i, setI] = useState(0)
+  const startCard = import.meta.env.DEV ? Number(new URLSearchParams(window.location.search).get('card') ?? 0) : 0
+  const [i, setI] = useState(
+    Number.isFinite(startCard) ? Math.min(Math.max(0, startCard), Math.max(0, topic.note.length - 1)) : 0,
+  )
 
   useEffect(() => {
     if (topic.note.length && i === topic.note.length - 1) onDone()
@@ -130,17 +134,23 @@ export function NoteScreen({ topic, onBack, onGame, onDone }: { topic: Topic; on
       </div>
 
       <div className="wrap note-stage" style={{ marginTop: 16 }}>
-        <div className="card note-card" key={i}>
-          <h2>{block.title}</h2>
-          {(block.kind === 'text' || block.kind === 'count' || block.kind === 'sum' || block.kind === 'clock') && (
-            <p>{block.body}</p>
+        <div className={`card note-card ${block.kind === 'jawiCard' ? 'note-card-jawi' : ''}`} key={i}>
+          {block.kind === 'jawiCard' ? (
+            <JawiNoteCard card={block.card} />
+          ) : (
+            <>
+              <h2>{block.title}</h2>
+              {(block.kind === 'text' || block.kind === 'count' || block.kind === 'sum' || block.kind === 'clock') && (
+                <p>{block.body}</p>
+              )}
+              {block.kind === 'bullets' && (
+                <ul>{block.items.map((it, k) => <li key={k}>{it}</li>)}</ul>
+              )}
+              {block.kind === 'count' && <Counting emoji={block.emoji} n={block.n} />}
+              {block.kind === 'sum' && <Sum a={block.a} b={block.b} op={block.op} emoji={block.emoji} />}
+              {block.kind === 'clock' && <Clock hour={block.hour} minute={block.minute} />}
+            </>
           )}
-          {block.kind === 'bullets' && (
-            <ul>{block.items.map((it, k) => <li key={k}>{it}</li>)}</ul>
-          )}
-          {block.kind === 'count' && <Counting emoji={block.emoji} n={block.n} />}
-          {block.kind === 'sum' && <Sum a={block.a} b={block.b} op={block.op} emoji={block.emoji} />}
-          {block.kind === 'clock' && <Clock hour={block.hour} minute={block.minute} />}
         </div>
 
         <div className="card note-side">
