@@ -14,6 +14,7 @@ export function SetupScreen({ onDone }: { onDone: () => void }) {
   const [pin2, setPin2] = useState('')
   const [name, setName] = useState('')
   const [age, setAge] = useState(7)
+  const [band, setBand] = useState<'junior' | 'explorer' | null>(null)
   const [avatar, setAvatar] = useState(AVATARS[0])
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -125,27 +126,55 @@ export function SetupScreen({ onDone }: { onDone: () => void }) {
               </div>
 
               <div>
-                <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Umur</div>
-                <div className="grid" style={{ gridTemplateColumns: 'repeat(5, 1fr)', gap: 8 }}>
-                  {Array.from({ length: 9 }, (_, i) => i + 4).map((a) => (
+                <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Pilih kumpulan umur</div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                  {BANDS.map((b) => (
                     <button
-                      key={a}
-                      className={`age-mini ${age === a ? 'on' : ''}`}
-                      onClick={() => { setAge(a); audio.sfx('click') }}
+                      key={b.id}
+                      className={`band-card ${band === b.id ? 'on' : ''}`}
+                      onClick={() => { setBand(b.id === 'junior' ? 'junior' : 'explorer'); setAge(b.id === 'junior' ? 5 : 7); audio.sfx('click') }}
                     >
-                      <span>{AGE_ICON[a]}</span>
-                      <b>{a}</b>
+                      <span style={{ fontSize: 28 }}>{b.id === 'junior' ? '🐣' : '🚀'}</span>
+                      <b style={{ fontSize: 17 }}>{b.range}</b>
+                      <span className="muted" style={{ fontSize: 11 }}>{b.label.replace('Kinderdy ', '')}</span>
                     </button>
                   ))}
                 </div>
-                <p className="muted" style={{ fontSize: 12, marginTop: 6 }}>
-                  {bandForAge(age).label} · {bandForAge(age).range}
+
+                {band === 'junior' && (
+                  <div style={{ marginTop: 12 }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Umur tepat</div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
+                      {[4, 5, 6].map((a) => (
+                        <button key={a} className={`age-mini ${age === a ? 'on' : ''}`} onClick={() => { setAge(a); audio.sfx('click') }}>
+                          <span>{AGE_ICON[a]}</span><b>{a}</b>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {band === 'explorer' && (
+                  <div style={{ marginTop: 12 }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Tahun persekolahan</div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 6 }}>
+                      {[1, 2, 3, 4, 5, 6].map((y) => (
+                        <button key={y} className={`age-mini ${age === y + 6 ? 'on' : ''}`} onClick={() => { setAge(y + 6); audio.sfx('click') }}>
+                          <b>T{y}</b>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <p className="muted" style={{ fontSize: 12, marginTop: 8 }}>
+                  {band ? `${bandForAge(age).label} · ${bandForAge(age).range} · umur ${age}` : 'Pilih satu untuk teruskan'}
                 </p>
               </div>
 
               {err && <div style={{ color: 'var(--bad)', fontSize: 13, fontWeight: 700 }}>{err}</div>}
 
-              <button className="btn btn-primary btn-lg btn-block" disabled={busy} onClick={() => void finish()}>
+              <button className="btn btn-primary btn-lg btn-block" disabled={busy || !band} onClick={() => void finish()}>
                 {busy ? 'Menyimpan…' : 'Mula belajar →'}
               </button>
               <button className="btn btn-ghost btn-block" onClick={() => setStep(0)}>← Kembali</button>
