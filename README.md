@@ -1,5 +1,7 @@
 # KINDERDY KIDS — Prototaip v1.4
 
+**Codex** — Baca [AGENTS.md](AGENTS.md) dan [panduan serah tugas](docs/HANDOVER.md) sebelum memulakan kerja.
+
 Platform pembelajaran interaktif untuk kanak-kanak **4–12 tahun**, Bahasa Melayu, silibus Malaysia.
 Jenama induk: **KINDERDY** (nama sementara — belum didaftarkan). Prototaip ini hanya membina **KINDERDY KIDS**.
 KINDERDY SUPER (13–17) dan KINDERDY MASTER (18+) **tidak dibangunkan**.
