@@ -1,3 +1,4 @@
+import { ScreenTimeSummary } from '../components/ScreenTimePanel'
 import { bandForAge } from '../config'
 import { WORLDS, topicsFor } from '../data/curriculum'
 import { BottomNav, TopBar, Wallet } from '../components/ui'
@@ -20,6 +21,7 @@ export function WorldSelect({ age, band, onWorld, onTab }: { age: number; band: 
         <p>Setiap subjek ialah satu dunia. Pilih dunia untuk lihat topik, nota interaktif dan permainan.</p>
       </div>
 
+      <div className="wrap"><ScreenTimeSummary /></div>
       <div className="wrap grid grid-worlds">
         {worlds.map((w) => {
           const topics = topicsFor(w, age)

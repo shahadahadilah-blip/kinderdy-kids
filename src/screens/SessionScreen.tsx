@@ -40,12 +40,13 @@ export function SessionScreen({
   const [state, setState] = useState<'idle' | 'right' | 'wrong'>('idle')
   const [hint, setHint] = useState(false)
   const [left, setLeft] = useState(cfg.seconds)
+  const attempt = useRef<{ id: string; profileId: string } | null>(null)
   const advance = useRef<number | null>(null)
   const log = useRef<{ q: Question; ok: boolean }[]>([])
 
   const q = qs[idx]
   const total = qs.length
-  const pct = Math.round((firstCorrect / Math.max(1, total)) * 100)
+  const pct = Math.floor(firstCorrect * 100 / Math.max(1, total))
 
   useEffect(() => {
     if (phase !== 'play' || mode !== 'test' || cfg.seconds === 0) return
@@ -59,8 +60,7 @@ export function SessionScreen({
 
   useEffect(() => {
     if (phase !== 'done') return
-    if (mode === 'practice') store.recordPractice(topic.id, pct)
-    else store.recordTest(topic.id, pct, pct >= PASS_MARK)
+    if (attempt.current) store.recordLearning({ ...attempt.current, topic: topic.id, mode, correct: firstCorrect, total })
     if (pct >= PASS_MARK) { confetti(70); audio.sfx('levelup') }
   }, [phase])
 
@@ -127,7 +127,13 @@ export function SessionScreen({
             <button
               className="btn btn-primary btn-lg btn-block"
               disabled={isTest && !canTest}
-              onClick={() => { audio.sfx('click'); setPhase('play'); setLeft(cfg.seconds) }}
+              onClick={() => {
+                if (!p.activeId) return
+                attempt.current = { id: crypto.randomUUID(), profileId: p.activeId }
+                audio.sfx('click')
+                setPhase('play')
+                setLeft(cfg.seconds)
+              }}
             >
               {isTest ? 'Mula ujian' : 'Mula latihan'}
             </button>

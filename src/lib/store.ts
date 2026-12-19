@@ -1,3 +1,5 @@
+import { adjustTime, rewardAttempt, rollWallet, validPolicy, type ScreenTime, type ScreenTimePolicy } from './screenTime'
+import { PASS_MARK } from './session'
 import { useSyncExternalStore } from 'react'
 import type { ChildProfile, ParentAuth, Progress } from '../types'
 import { REWARDS } from '../config'
@@ -16,6 +18,7 @@ type State = {
   profiles: ChildProfile[]
   activeId: string | null
   byProfile: Record<string, Rewards>
+  screenTime?: Record<string, ScreenTime>
   lang: 'ms' | 'en'
   audio: { music: boolean; sfx: boolean; voice: boolean }
   ads: { enabled: boolean; parentalLock: boolean }
@@ -47,9 +50,11 @@ const uid = () => `c${Math.random().toString(36).slice(2, 8)}${Date.now().toStri
 
 let unsaved = false
 let readFailed = false
+let loadedPrimary: string | null = null
 function load(): State {
   try {
-    const raw2 = localStorage.getItem(KEY_V2) ?? localStorage.getItem(LEGACY_V2)
+    loadedPrimary = localStorage.getItem(KEY_V2)
+    const raw2 = loadedPrimary ?? localStorage.getItem(LEGACY_V2)
     if (raw2) {
       const s = JSON.parse(raw2) as State
       return { ...initialState(), ...s }
@@ -98,6 +103,7 @@ function buildSnapshot(): Progress {
     lang: state.lang,
     profiles: state.profiles,
     activeId: state.activeId,
+    screenTime: state.screenTime,
     parent: state.parent,
     audio: state.audio,
     ads: state.ads,
@@ -106,20 +112,24 @@ function buildSnapshot(): Progress {
   }
 }
 
-function commit() {
+function commit(rollback?: State) {
   state = { ...state, updatedAt: new Date().toISOString() }
-  snapshot = buildSnapshot()
   try {
     // Never replace an unread profile with a fresh session.
     if (readFailed && [KEY_V2, LEGACY_V2, KEY_V1].some(key => localStorage.getItem(key) !== null)) {
       throw new Error('Existing progress was not loaded')
     }
     readFailed = false
-    localStorage.setItem(KEY_V2, JSON.stringify(state))
+    if (localStorage.getItem(KEY_V2) !== loadedPrimary) throw new Error('Progress changed in another tab')
+    const serialized = JSON.stringify(state)
+    localStorage.setItem(KEY_V2, serialized)
+    loadedPrimary = serialized
     unsaved = false
   } catch {
     unsaved = true
+    if (rollback) state = rollback
   }
+  snapshot = buildSnapshot()
   listeners.forEach((l) => l())
 }
 
@@ -149,7 +159,7 @@ export type VerifyResult = { ok: true } | { ok: false; reason: 'wrong' | 'locked
 export const store = {
   failedToLoad: () => readFailed,
   hasUnsavedChanges: () => unsaved,
-  retrySave: commit,
+  retrySave: () => commit(),
   get: () => snapshot,
   subscribe(fn: () => void) {
     listeners.add(fn)
@@ -216,6 +226,7 @@ export const store = {
     state.profiles = state.profiles.filter((p) => p.id !== id)
     const { [id]: _drop, ...rest } = state.byProfile
     state.byProfile = rest
+    if (state.screenTime) delete state.screenTime[id]
     if (state.activeId === id) state.activeId = state.profiles[0]?.id ?? null
     commit()
   },
@@ -272,30 +283,44 @@ export const store = {
       return { topicStats: { ...p.topicStats, [topicId]: { ...prev, noteDone: true } } }
     })
   },
-  /** LATIHAN selesai — simpan peratus terbaik; >=70 membuka UJIAN */
-  recordPractice(topicId: string, pct: number) {
-    patchActive((p) => {
-      const prev = p.topicStats[topicId] ?? { best: 0, stars: 0, levels: {} }
-      return {
-        topicStats: {
-          ...p.topicStats,
-          [topicId]: { ...prev, practiceBest: Math.max(prev.practiceBest ?? 0, Math.round(pct)) },
-        },
-      }
-    })
+  recordLearning(attempt: { id: string; profileId: string; topic: string; mode: 'practice' | 'test'; correct: number; total: number }) {
+    const { profileId, topic, mode, correct, total } = attempt
+    if (profileId !== state.activeId || !state.profiles.some(p => p.id === profileId) || total < 1) return
+    const rewards = state.byProfile[profileId] ?? emptyRewards()
+    const prev = rewards.topicStats[topic] ?? { best: 0, stars: 0, levels: {} }
+    const now = new Date()
+    const pct = Math.floor(correct * 100 / total)
+    const stats = mode === 'practice' ? { ...prev, practiceBest: Math.max(prev.practiceBest ?? 0, pct) }
+      : { ...prev, testLast: { pct, at: now.toISOString(), passed: pct >= PASS_MARK } }
+    const wallet = rollWallet(state.screenTime?.[profileId], now)
+    state.screenTime = { ...state.screenTime, [profileId]: rewardAttempt(wallet, attempt, PASS_MARK, now) }
+    state.byProfile = { ...state.byProfile, [profileId]: { ...rewards, topicStats: { ...rewards.topicStats, [topic]: stats } } }
+    commit()
   },
-  /** UJIAN selesai — simpan markah + tarikh */
-  recordTest(topicId: string, pct: number, passed: boolean) {
-    patchActive((p) => {
-      const prev = p.topicStats[topicId] ?? { best: 0, stars: 0, levels: {} }
-      return {
-        topicStats: {
-          ...p.topicStats,
-          [topicId]: { ...prev, testLast: { pct: Math.round(pct), at: new Date().toISOString(), passed } },
-        },
-      }
-    })
+
+  saveScreenTimePolicy(id: string, policy: ScreenTimePolicy) {
+    if (!parentSession.isVerified() || !state.profiles.some(p => p.id === id) || !validPolicy(policy)) return false
+    const wallet = rollWallet(state.screenTime?.[id], new Date())
+    const previous = state
+    state = { ...state, screenTime: { ...state.screenTime, [id]: { ...wallet, policy } } }
+    commit(previous)
+    return !unsaved
   },
+
+  adjustScreenTime(id: string, minutes: number, reason: string) {
+    const label = reason.trim()
+    if (!parentSession.isVerified() || !state.profiles.some(p => p.id === id)
+      || !Number.isSafeInteger(minutes) || !minutes || Math.abs(minutes) > 1440 || !label || label.length > 120) return false
+    const now = new Date()
+    const wallet = rollWallet(state.screenTime?.[id], now)
+    const current = adjustTime(wallet, minutes, label, now)
+    if (current === wallet) return false
+    const previous = state
+    state = { ...state, screenTime: { ...state.screenTime, [id]: current } }
+    commit(previous)
+    return !unsaved
+  },
+
   recordLevel(topicId: string, gameKey: string, levelN: number, score: number, stars: number) {
     patchActive((p) => {
       const prev = p.topicStats[topicId] ?? { best: 0, stars: 0, levels: {} }
@@ -314,6 +339,17 @@ export const store = {
     parentSession.revoke()
     commit()
   },
+}
+
+// A tab without pending edits can adopt the latest saved progress.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', event => {
+    if (event.key !== KEY_V2 || unsaved || event.newValue === loadedPrimary) return
+    state = load()
+    snapshot = buildSnapshot()
+    parentSession.revoke()
+    listeners.forEach(listener => listener())
+  })
 }
 
 export function useProgress(): Progress {
