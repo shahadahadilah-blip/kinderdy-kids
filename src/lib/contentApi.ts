@@ -54,7 +54,9 @@ export function guardTopic(topicId: string, age: number) {
   const topic = world?.topics.find((t) => t.id === topicId)
   if (!world || !topic) return { ok: false as const, reason: 'missing' as const }
   if (!canAccessTopic(topic, age)) return { ok: false as const, reason: 'age' as const, world, topic }
-  return { ok: true as const, world, topic }
+  const available = topicsFor(world, age).find(item => item.id === topicId)
+  if (!available) return { ok: false as const, reason: 'age' as const, world, topic }
+  return { ok: true as const, world, topic: available }
 }
 
 /** Laporan ringkas untuk ibu bapa / audit rating umur */

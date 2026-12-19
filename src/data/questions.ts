@@ -77,11 +77,11 @@ export function genNumbers(d: 1 | 2 | 3, kind: Question['kind']): Question | nul
   }
   if (kind === 'match') {
     const words = [
-      { a: String(n), b: 'nombor' },
+      { a: String(n), b: 'nombor rujukan' },
       { a: String(n + 1), b: 'selepas' },
       { a: String(Math.max(1, n - 1)), b: 'sebelum' },
     ]
-    return matchQ('Padankan nombor dengan kedudukannya', words, 'Bandingkan nilai nombor.', 'Nombor yang lebih besar nilainya lebih tinggi.', d)
+    return matchQ(`Nombor rujukan ialah ${n}. Padankan nombor sebelum dan selepasnya.`, words, 'Bandingkan nilai nombor.', 'Nombor yang lebih besar nilainya lebih tinggi.', d)
   }
   if (d === 1) {
     const before = rnd(1, 9)
@@ -393,4 +393,21 @@ export function genDecimal(d: 1 | 2 | 3, kind: Question['kind']): Question | nul
   const sum = fmt(a) + (add ? ' + ' : ' − ') + fmt(b)
   return mc(sum + ' = ?', fmt(result), [result + 1, result - 1, result + scale].map(fmt),
     'Susun titik perpuluhan selari sebelum mengira.', sum + ' = ' + fmt(result), d)
+}
+
+
+export function visualCounting(limit: number): NonNullable<import('../types').Topic['gen']> {
+  const objects = [['🍎', 'epal'], ['⭐', 'bintang'], ['🐟', 'ikan'], ['⚽', 'bola']]
+  const numbers = Array.from({ length: limit }, (_, index) => index + 1)
+  return (difficulty, kind) => {
+    if (kind !== 'count') return null
+    const [emoji, name] = pick(objects)
+    const quantity = pick(numbers)
+    return {
+      ...countQ(emoji, quantity, difficulty),
+      ...options(quantity, numbers),
+      prompt: `Berapa banyak ${name}?`,
+      explain: `Ada ${quantity} ${name}.`,
+    }
+  }
 }

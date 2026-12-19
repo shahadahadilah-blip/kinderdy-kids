@@ -10,6 +10,26 @@ try {
   const { genDecimal } = await load('data/questions')
   const { JAWI_WORDS, jawiOf } = await load('data/jawi')
   const { JAWI_QUESTIONS } = await load('data/jawiQuestions')
+  const { guardTopic } = await load('lib/contentApi')
+  for (const [age, limit] of [[4, 5], [5, 10]]) {
+    const maths = WORLDS.find(world => world.id === 'math')
+    for (const topic of topicsFor(maths, age)) {
+      const access = guardTopic(topic.id, age)
+      assert(access.ok)
+      assert.deepEqual(kindsFor(access.topic), ['count'])
+      for (const difficulty of [1, 2, 3]) {
+        const questions = buildSet(access.topic, kindsFor(access.topic), 20, difficulty)
+        assert.equal(questions.length, 20)
+        for (const question of questions) {
+          assert(question.emoji && question.n >= 1 && question.n <= limit)
+          assert.equal(new Set(question.options).size, 4)
+          assert(question.options.every(value => Number(value) >= 1 && Number(value) <= limit))
+          assert.equal(question.options[question.answer], String(question.n))
+        }
+      }
+    }
+    assert.equal(guardTopic('nombor-bulat-100', age).ok, false)
+  }
   for (const world of WORLDS.slice(0, 3)) {
     for (let age = 4; age <= 12; age++) {
       assert(topicsFor(world, age).some(t => t.status === 'live'), world.id + age)

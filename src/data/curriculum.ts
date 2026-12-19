@@ -1,7 +1,7 @@
 import { bahasa, science } from './lessons'
 import type { GameSpec, Topic, World } from '../types'
 import { levelTemplate } from '../config'
-import { genAdd, genDecimal, genDiscount, genRatio, genDiv, genFraction, genMoney, genMul, genNumbers, genPercent, genShapes, genSifirTable, genSub, genTime, staticQ } from './questions'
+import { visualCounting, genAdd, genDecimal, genDiscount, genRatio, genDiv, genFraction, genMoney, genMul, genNumbers, genPercent, genShapes, genSifirTable, genSub, genTime, staticQ } from './questions'
 import { genJawi, genMaster, poolFor } from './jawi'
 
 const G = {
@@ -485,6 +485,16 @@ export function worldsForAge(age: number, band: string) {
 
 /** Topik untuk umur tertentu (tahun persekolahan dikira dari umur) */
 export function topicsFor(world: World, age: number) {
+  if (world.id === 'math' && (age === 4 || age === 5)) {
+    const limit = age === 4 ? 5 : 10
+    return world.topics.filter(topic => topic.id === 'kenal-nombor').map(topic => ({
+      ...topic,
+      title: `Kenal Nombor 1–${limit}`,
+      note: topic.note.slice(0, 1),
+      games: [G.count()],
+      gen: visualCounting(limit),
+    }))
+  }
   const band = age >= 7 ? 'explorer' : 'junior'
   const year = age - 6
   return world.topics.filter((t) =>
