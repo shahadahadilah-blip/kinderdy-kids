@@ -12,7 +12,7 @@ export type ScreenTimePolicy = {
   days: DailySchedule[]
 }
 type Transaction = { id: string; day: string; at: string; seconds: number; label: string; kind: 'reward' | 'manual' | 'expiry'; topicKey?: string }
-export type ScreenTime = { policy: ScreenTimePolicy; history: Transaction[]; day: string; balance: number }
+export type ScreenTime = { policy: ScreenTimePolicy; history: Transaction[]; day: string; balance: number; tasks?: DailyTask[]; taskEntries?: TaskEntry[] }
 export const defaults = (): ScreenTimePolicy => ({
   practice: 5, practicePerfect: 10, test: 15, testPerfect: 30,
   dailyReward: 60, dailyUsage: 60, carry: true, sessionLimit: false,
@@ -80,4 +80,72 @@ export function allowsEntertainment(policy: ScreenTimePolicy, now: Date) {
       || (yesterday !== null && yesterday.end < yesterday.start && clock < yesterday.end)
   }
   return inRange('allowed') && !inRange('bedtime')
+}
+
+export type TaskMethod = 'tick' | 'pin' | 'signature'
+export type DailyTask = {
+  id: string
+  name: string
+  start: string
+  deadline: string
+  days: number[]
+  minutes: number
+  gold: number
+  method: TaskMethod
+  archived?: boolean
+}
+export type TaskEntry = {
+  id: string
+  task: DailyTask
+  day: string
+  submittedAt: string
+  approvedAt?: string
+  signer?: 'Papa' | 'Mama'
+  awardedSeconds?: number
+}
+
+export function validTask(task: DailyTask) {
+  return task.name.trim().length > 0 && task.name.length <= 80
+    && timePattern.test(task.start) && timePattern.test(task.deadline) && task.start < task.deadline
+    && task.days.length > 0 && task.days.every(day => Number.isInteger(day) && day >= 0 && day <= 6)
+    && Number.isSafeInteger(task.minutes) && task.minutes >= 0 && task.minutes <= 1440
+    && Number.isSafeInteger(task.gold) && task.gold >= 0 && task.gold <= 1000
+    && (['tick', 'pin', 'signature'] as const).includes(task.method)
+}
+
+export function taskStatus(wallet: ScreenTime, task: DailyTask, now: Date) {
+  const day = localDay(now)
+  const existing = wallet.taskEntries?.find(entry => entry.id === 'task:' + task.id + ':' + day)
+  if (existing) return existing.approvedAt ? 'done' : 'pending'
+  if (wallet.day !== day || task.archived || !task.days.includes(now.getDay())) return 'inactive'
+  const clock = [now.getHours(), now.getMinutes()].map(n => String(n).padStart(2, '0')).join(':')
+  if (clock < task.start) return 'early'
+  return clock >= task.deadline ? 'late' : 'open'
+}
+
+export function submitDailyTask(wallet: ScreenTime, task: DailyTask, now: Date): ScreenTime {
+  if (taskStatus(wallet, task, now) !== 'open') return wallet
+  const entry: TaskEntry = {
+    id: 'task:' + task.id + ':' + wallet.day, task, day: wallet.day, submittedAt: now.toISOString(),
+  }
+  const queued = { ...wallet, taskEntries: [...wallet.taskEntries ?? [], entry] }
+  return task.method === 'tick' ? completeDailyTask(queued, entry, now) : queued
+}
+
+export function approveDailyTask(wallet: ScreenTime, id: string, now: Date, signer?: 'Papa' | 'Mama') {
+  const entry = wallet.taskEntries?.find(item => item.id === id)
+  if (!entry || entry.approvedAt || entry.task.method === 'tick'
+    || (entry.task.method === 'signature' && signer !== 'Papa' && signer !== 'Mama')) return wallet
+  return completeDailyTask(wallet, entry, now, entry.task.method === 'signature' ? signer : undefined)
+}
+
+function completeDailyTask(wallet: ScreenTime, entry: TaskEntry, now: Date, signer?: 'Papa' | 'Mama'): ScreenTime {
+  if (wallet.day !== localDay(now) || Date.parse(entry.submittedAt) > now.getTime()) return wallet
+  const seconds = Math.max(0, Math.min(entry.task.minutes * 60, wallet.policy.dailyReward * 60 - earnedToday(wallet)))
+  return { ...wallet, balance: wallet.balance + seconds,
+    taskEntries: wallet.taskEntries?.map(item => item.id === entry.id
+      ? { ...item, approvedAt: now.toISOString(), signer, awardedSeconds: seconds } : item),
+    history: [...wallet.history, { id: entry.id, day: wallet.day, at: now.toISOString(),
+      seconds, kind: 'reward', label: 'Tugasan · ' + entry.task.name }],
+  }
 }

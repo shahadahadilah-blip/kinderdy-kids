@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { adjustTime, allowsEntertainment, defaults, earnedToday, rollWallet, rewardAttempt, validPolicy } from '../src/lib/screenTime.ts'
+import { approveDailyTask, submitDailyTask, taskStatus, validTask, adjustTime, allowsEntertainment, defaults, earnedToday, rollWallet, rewardAttempt, validPolicy } from '../src/lib/screenTime.ts'
 
 const monday = new Date(2026, 11, 21, 18)
 const tuesday = new Date(2026, 11, 22, 2)
@@ -49,4 +49,33 @@ test('overnight windows and bedtime priority', () => {
   assert(allowsEntertainment(policy, tuesday))
   assert(!allowsEntertainment(policy, new Date(2026, 11, 22, 4)))
   assert(!validPolicy({ ...policy, practice: NaN }))
+})
+
+test('daily task is available only on the configured day and in its window', () => {
+  const task = { id: '1', name: 'Baca buku', start: '17:00', deadline: '19:00', days: [1], minutes: 5, gold: 3, method: 'tick' }
+  const wallet = rollWallet(undefined, monday)
+  assert(validTask(task))
+  assert(!validTask({ ...task, deadline: '16:00' }))
+  assert.equal(taskStatus(wallet, task, new Date(2026, 11, 21, 16)), 'early')
+  assert.equal(taskStatus(wallet, task, new Date(2026, 11, 21, 19)), 'late')
+  assert.equal(taskStatus(rollWallet(wallet, tuesday), task, tuesday), 'inactive')
+  const done = submitDailyTask(wallet, task, monday)
+  assert.equal(done.balance, 300)
+  assert.equal(taskStatus(done, task, monday), 'done')
+  assert.equal(submitDailyTask(done, task, monday), done)
+})
+
+test('approval requires a signer where configured and uses the shared daily cap', () => {
+  const task = { id: '2', name: 'Susun beg', start: '17:00', deadline: '19:00', days: [1], minutes: 5, gold: 3, method: 'signature' }
+  const earned = earn(rollWallet(undefined, monday))
+  const wallet = { ...earned, policy: { ...earned.policy, dailyReward: 12 } }
+  const queued = submitDailyTask(wallet, task, monday)
+  const id = queued.taskEntries[0].id
+  assert.equal(queued.balance, wallet.balance)
+  assert.equal(approveDailyTask(queued, id, monday), queued)
+  const done = approveDailyTask(queued, id, new Date(2026, 11, 21, 20), 'Mama')
+  assert.equal(done.balance, 720)
+  assert.equal(done.taskEntries[0].signer, 'Mama')
+  assert.equal(approveDailyTask(done, id, monday, 'Papa'), done)
+  assert.equal(queued.taskEntries[0].task.gold, 3)
 })

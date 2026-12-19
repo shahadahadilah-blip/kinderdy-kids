@@ -1,4 +1,4 @@
-import { adjustTime, rewardAttempt, rollWallet, validPolicy, type ScreenTime, type ScreenTimePolicy } from './screenTime'
+import { approveDailyTask, submitDailyTask, validTask, type DailyTask, adjustTime, rewardAttempt, rollWallet, validPolicy, type ScreenTime, type ScreenTimePolicy } from './screenTime'
 import { PASS_MARK } from './session'
 import { useSyncExternalStore } from 'react'
 import type { ChildProfile, ParentAuth, Progress } from '../types'
@@ -131,6 +131,15 @@ function commit(rollback?: State) {
   }
   snapshot = buildSnapshot()
   listeners.forEach((l) => l())
+}
+
+function saveTaskWallet(id: string, wallet: ScreenTime, gold = 0) {
+  const previous = state
+  const rewards = state.byProfile[id] ?? emptyRewards()
+  state = { ...state, screenTime: { ...state.screenTime, [id]: wallet },
+    byProfile: { ...state.byProfile, [id]: { ...rewards, gold: rewards.gold + gold } } }
+  commit(previous)
+  return !unsaved
 }
 
 function patchActive(fn: (r: Rewards) => Partial<Rewards>) {
@@ -319,6 +328,39 @@ export const store = {
     state = { ...state, screenTime: { ...state.screenTime, [id]: current } }
     commit(previous)
     return !unsaved
+  },
+
+  addDailyTask(id: string, input: Omit<DailyTask, 'id' | 'archived'>) {
+    const task = { ...input, name: input.name.trim(), id: crypto.randomUUID() }
+    if (!parentSession.isVerified() || !state.profiles.some(p => p.id === id) || !validTask(task)) return false
+    const wallet = rollWallet(state.screenTime?.[id], new Date())
+    return saveTaskWallet(id, { ...wallet, tasks: [...wallet.tasks ?? [], task] })
+  },
+
+  archiveDailyTask(id: string, taskId: string) {
+    if (!parentSession.isVerified() || !state.profiles.some(p => p.id === id)) return false
+    const wallet = rollWallet(state.screenTime?.[id], new Date())
+    return saveTaskWallet(id, { ...wallet, tasks: wallet.tasks?.map(task =>
+      task.id === taskId ? { ...task, archived: true } : task) })
+  },
+
+  submitDailyTask(id: string, taskId: string) {
+    if (state.activeId !== id || !state.profiles.some(p => p.id === id)) return false
+    const now = new Date()
+    const wallet = rollWallet(state.screenTime?.[id], now)
+    const task = wallet.tasks?.find(t => t.id === taskId)
+    if (!task) return false
+    const next = submitDailyTask(wallet, task, now)
+    return next !== wallet && saveTaskWallet(id, next, task.method === 'tick' ? task.gold : 0)
+  },
+
+  approveDailyTask(id: string, entryId: string, signer?: 'Papa' | 'Mama') {
+    if (!parentSession.isVerified() || !state.profiles.some(p => p.id === id)) return false
+    const now = new Date()
+    const wallet = rollWallet(state.screenTime?.[id], now)
+    const next = approveDailyTask(wallet, entryId, now, signer)
+    const entry = next.taskEntries?.find(e => e.id === entryId)
+    return next !== wallet && saveTaskWallet(id, next, entry?.task.gold ?? 0)
   },
 
   recordLevel(topicId: string, gameKey: string, levelN: number, score: number, stars: number) {

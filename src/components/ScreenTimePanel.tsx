@@ -1,3 +1,4 @@
+import { ChildDailyTasks, ParentDailyTasks } from './DailyTasks'
 import { useEffect, useState } from 'react'
 import { allowsEntertainment, earnedToday, rollWallet, type DailySchedule, type ScreenTimePolicy } from '../lib/screenTime'
 import { store, useProgress } from '../lib/store'
@@ -31,11 +32,14 @@ export function ScreenTimeSummary() {
   if (!p.activeId) return null
   const wallet = rollWallet(p.screenTime?.[p.activeId], now)
   return (
+    <>
     <section className="card screen-time-card" aria-label="Wallet Masa">
       <strong>⏳ Baki masa {formatTime(wallet.balance)}</strong>
       <p>Ganjaran hari ini {formatTime(earnedToday(wallet))}</p>
       <p className="muted">Jadual hiburan {allowsEntertainment(wallet.policy, now) ? 'dibuka' : 'ditutup'} · Telefon belum disambungkan</p>
     </section>
+    <ChildDailyTasks key={p.activeId} profileId={p.activeId} wallet={wallet} now={now} />
+    </>
   )
 }
 
@@ -121,6 +125,7 @@ function WalletEditor({ profile }: { profile: ChildProfile }) {
       <label>Sebab <input type="text" maxLength={120} value={reason} onChange={e => setReason(e.target.value)} /></label>
       <button className="btn" onClick={adjust}>Simpan pelarasan</button>
     </details>
+    <ParentDailyTasks profileId={profile.id} wallet={wallet} now={now} />
     {message && <p role="status">{message}</p>}
     <details>
       <summary>Sejarah ({wallet.history.length})</summary>
