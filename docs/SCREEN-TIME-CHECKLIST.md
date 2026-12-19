@@ -5,7 +5,9 @@
 | DONE | Audit handover, aplikasi web dan calon TWA. |
 | DONE | Wallet dan jadual prototaip web. Ganjaran mengikut profil, sejarah, kadar boleh ubah, had ganjaran, luput baki, pelarasan manual dan waktu tidur. |
 | DONE | Tugasan harian, tetapan hari dan waktu, tick, semakan Parent PIN, rekod Sign Papa/Mama, minit, gold dan arkib. |
-| NEXT | Companion Kotlin, penggunaan foreground, debit, countdown, peringatan dan pengurusan aplikasi. |
+| DONE | Prototaip Kotlin berasingan dengan Usage Access, kiraan foreground retrospektif, baki setempat dan paparan ambang. |
+| NEXT | Uji pengukuran UsageStatsManager pada telefon sebenar, termasuk skrin terkunci, pertukaran aplikasi, force stop dan reboot. |
+| PENDING | Sambungan wallet, countdown langsung, amaran latar belakang dan pengurusan aplikasi. |
 | BLOCKED | Sekatan peranti dan ujian kecemasan memerlukan telefon Android ujian terurus serta keputusan provisioning pemilik. |
 | BLOCKED | Kredit automatik daripada web kepada companion memerlukan sumber rekod berautoriti dan pengikatan profil peranti. |
 | PENDING | Bukti gambar peribadi. Borang web belum meminta atau menerima gambar. |
