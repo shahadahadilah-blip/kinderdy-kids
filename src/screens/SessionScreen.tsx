@@ -197,7 +197,7 @@ export function SessionScreen({
         </div>
 
         <div className="card q-card">
-          <div className="q-prompt">{q.prompt}</div>
+          <div className="q-prompt" style={q.pictureMatch ? { fontSize: 54 } : undefined}>{q.prompt}</div>
           <QuestionBody
             q={q}
             state={state}

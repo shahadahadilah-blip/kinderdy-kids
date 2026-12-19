@@ -330,7 +330,22 @@ const bmTopics: Topic[] = [
 
 /* ================= SAINS ================= */
 
+const pictureScience: Topic[] = [
+  { id: 'gambar-haiwan', title: 'Cari haiwan', icon: '🐰', pictures: ['🐰', '🐢', '🐘', '🐟', '🦋', '🐱', '🐸', '🐓'] },
+  { id: 'gambar-badan', title: 'Kenal anggota badan', icon: '✋', pictures: ['👁️', '👂', '👃', '👄', '✋', '🦶'] },
+].map(({ id, title, icon, pictures }) => ({
+  id, title, icon, subtitle: 'Sains Awal · Lihat dan sentuh', status: 'live', minutes: 3,
+  note: [{ kind: 'text', title: pictures[0] + ' → ' + pictures[0], body: '👀   →   👆' }],
+  games: [G.quiz()],
+  pool: pictures.map(picture => ({
+    ...staticQ.mc(picture, picture, pictures.filter(other => other !== picture),
+      'Sentuh gambar yang sama.', picture + ' ✓', 1),
+    pictureMatch: true,
+  })),
+}))
+
 const sainsTopics: Topic[] = [
+  ...pictureScience,
   ...science,
   {
     id: 'anggota-badan', title: 'Anggota Badan', subtitle: 'Kinderdy Junior · Sains Awal', icon: '🧍',
@@ -516,10 +531,11 @@ export function topicsFor(world: World, age: number) {
       gen: visualCounting(limit),
     }))
   }
+  if (world.id === 'sains' && (age === 4 || age === 5)) return pictureScience
   if (world.id === 'bm' && age === 4) return alphabetTopics
   const band = age >= 7 ? 'explorer' : 'junior'
   const year = age - 6
-  return world.topics.filter(t => !alphabetTopics.includes(t)).filter((t) =>
+  return world.topics.filter(t => !alphabetTopics.includes(t) && !pictureScience.includes(t)).filter((t) =>
     band === 'junior' ? !t.years || t.years.includes(0) : !!t.years && t.years.includes(year),
   )
 }

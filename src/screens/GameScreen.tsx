@@ -287,7 +287,7 @@ export function GameScreen({
 
         <div className="card q-card" key={q.id}>
           <div>
-            <div className="q-prompt">{q.prompt}</div>
+            <div className="q-prompt" style={q.pictureMatch ? { fontSize: 54 } : undefined}>{q.prompt}</div>
             {q.kind === 'mc' && <div className="q-sub" style={{ marginTop: 4 }}>Pilih satu jawapan.</div>}
             {q.kind === 'count' && <div className="q-sub" style={{ marginTop: 4 }}>Sentuh setiap objek untuk membilang.</div>}
           </div>
@@ -381,8 +381,8 @@ export function QuestionBody({
                   onAnswer(i === q.answer)
                 }}
               >
-                {!q.letterTarget && <span className="key">{'ABCD'[i]}</span>}
-                <span style={q.letterTarget ? { fontSize: 36 } : undefined}>{o}</span>
+                {!q.letterTarget && !q.pictureMatch && <span className="key">{'ABCD'[i]}</span>}
+                <span style={q.letterTarget || q.pictureMatch ? { fontSize: 36 } : undefined}>{o}</span>
                 {isCorrect && <span style={{ marginLeft: 'auto' }}>✓</span>}
               </button>
             )

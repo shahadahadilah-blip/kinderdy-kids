@@ -24,6 +24,7 @@ export type NoteBlock =
 export type QKind = 'mc' | 'count' | 'arrange' | 'match' | 'jawiSplit' | 'jawiJoin' | 'jawiSpell'
 
 export type Question = {
+  pictureMatch?: boolean
   letterTarget?: string
   id: string
   kind: QKind

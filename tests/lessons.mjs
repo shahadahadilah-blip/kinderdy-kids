@@ -11,6 +11,20 @@ try {
   const { JAWI_WORDS, jawiOf } = await load('data/jawi')
   const { JAWI_QUESTIONS } = await load('data/jawiQuestions')
   const { guardTopic } = await load('lib/contentApi')
+  const scienceWorld = WORLDS.find(world => world.id === 'sains')
+  for (const age of [4, 5]) {
+    for (const topic of topicsFor(scienceWorld, age)) {
+      assert(guardTopic(topic.id, age).ok)
+      for (const question of buildSet(topic, kindsFor(topic), 6, 2)) {
+        assert(question.pictureMatch)
+        assert.equal(question.prompt, question.options[question.answer])
+        assert(question.options.every(option => /\p{Extended_Pictographic}/u.test(option)))
+      }
+    }
+    assert(!guardTopic('anggota-badan', age).ok)
+    assert(!guardTopic('haiwan', age).ok)
+  }
+  assert(guardTopic('anggota-badan', 6).ok && guardTopic('haiwan', 6).ok)
   const malay = WORLDS.find(world => world.id === 'bm')
   const firstLetters = topicsFor(malay, 4)
   assert.equal(firstLetters.flatMap(topic => topic.pool.map(q => q.letterTarget)).join(''), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
