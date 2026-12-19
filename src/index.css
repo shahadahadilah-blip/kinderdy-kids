@@ -707,3 +707,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -.
 .jawi-option:active { transform: scale(.98); }
 .jawi-option.correct { border-color: var(--good); background: color-mix(in srgb, var(--good) 20%, transparent); }
 .jawi-option.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 16%, transparent); animation: shake .4s; }
+
+.pair-board { display: grid; grid-auto-rows: 1fr; position: relative; }
+.pair-row { display: flex; align-items: stretch; justify-content: space-between; padding-block: 4px; }
+.pair-row .match-item { width: 36%; min-height: 48px; overflow-wrap: anywhere; }
+.pair-lines { position: absolute; left: 36%; width: 28%; height: 100%; pointer-events: none; color: var(--ink); }

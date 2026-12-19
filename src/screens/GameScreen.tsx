@@ -422,7 +422,7 @@ export function QuestionBody({
   }
   if (q.kind === 'arrange') return <Arrange q={q} state={state} reveal={reveal} onAnswer={onAnswer} />
   if (q.kind === 'jawiSplit' || q.kind === 'jawiJoin') return <JawiBoard q={q} state={state} reveal={reveal} onAnswer={onAnswer} />
-  return <MatchGame q={q} state={state} onAnswer={onAnswer} />
+  return <MatchGame key={q.id} q={q} state={state} onAnswer={onAnswer} />
 }
 
 function Arrange({ q, state, reveal, onAnswer }: { q: Question; state: string; reveal: boolean; onAnswer: (ok: boolean) => void }) {
@@ -476,54 +476,41 @@ function MatchGame({ q, state, onAnswer }: { q: Question; state: string; onAnswe
   const pairs = q.pairs ?? []
   const right = useMemo(() => shuffle(pairs.map((p, i) => ({ b: p.b, i }))), [q.id])
   const [sel, setSel] = useState<number | null>(null)
-  const [done, setDone] = useState<number[]>([])
-  const [bad, setBad] = useState<number | null>(null)
+  const [lines, setLines] = useState<{ left: number; right: number }[]>([])
+  const locked = state !== 'idle'
 
-  useEffect(() => { setSel(null); setDone([]); setBad(null) }, [q.id])
-
-  const left = pairs.map((p, i) => ({ a: p.a, i }))
-
-  const tap = (side: 'l' | 'r', i: number) => {
-    if (state === 'right') return
-    if (side === 'l') {
-      setSel(i)
-      audio.sfx('click')
-      return
-    }
-    if (sel === null) {
-      audio.sfx('click')
-      toast('Pilih kad di sebelah kiri dahulu')
-      return
-    }
-    if (sel === i) {
-      audio.sfx('correct')
-      const next = [...done, i]
-      setDone(next)
-      setSel(null)
-      if (next.length === pairs.length) onAnswer(true)
-    } else {
-      audio.sfx('wrong')
-      setBad(i)
-      window.setTimeout(() => setBad(null), 450)
-      onAnswer(false)
-    }
+  function connect(row: number) {
+    if (sel === null || locked) return
+    setLines([...lines, { left: sel, right: row }])
+    setSel(null)
+    audio.sfx('click')
   }
 
   return (
     <div>
-      <div className="match-grid">
-        <div className="match-col">
-          {left.map((l) => (
-            <button key={l.i} className={`match-item ${sel === l.i ? 'sel' : ''} ${done.includes(l.i) ? 'done' : ''}`} onClick={() => tap('l', l.i)}>{l.a}</button>
-          ))}
-        </div>
-        <div className="match-col">
-          {right.map((r) => (
-            <button key={r.i} className={`match-item ${done.includes(r.i) ? 'done' : ''} ${bad === r.i ? 'bad' : ''}`} onClick={() => tap('r', r.i)}>{r.b}</button>
-          ))}
-        </div>
+      <p>Pilih kad kiri, kemudian sentuh pasangannya di kanan.</p>
+      <div className="pair-board">
+        {pairs.map((pair, row) => (
+          <div className="pair-row" key={row}>
+            <button className={`match-item ${sel === row ? 'sel' : ''}`} aria-pressed={sel === row}
+              disabled={locked || lines.some(line => line.left === row)}
+              onClick={() => setSel(row)}>{pair.a}</button>
+            <button className="match-item"
+              disabled={locked || sel === null || lines.some(line => line.right === row)}
+              onClick={() => connect(row)}>{right[row].b}</button>
+          </div>
+        ))}
+        <svg aria-hidden="true" className="pair-lines" viewBox={`0 0 100 ${pairs.length * 100}`} preserveAspectRatio="none">
+          {lines.map(line => <line key={line.left} x1="0" x2="100"
+            y1={line.left * 100 + 50} y2={line.right * 100 + 50}
+            stroke="currentColor" strokeWidth="3" vectorEffect="non-scaling-stroke" />)}
+        </svg>
       </div>
-      <p className="muted" style={{ fontSize: 12, marginTop: 10 }}>Padankan {done.length}/{pairs.length} pasangan</p>
+      <p aria-live="polite">{lines.length} daripada {pairs.length} pasangan</p>
+      <button className="btn" disabled={locked || !lines.length}
+        onClick={() => { setLines(lines.slice(0, -1)); setSel(null) }}>↶ Undur garisan</button>
+      <button className="btn btn-primary" disabled={locked || lines.length !== pairs.length}
+        onClick={() => onAnswer(lines.every(line => pairs[line.left].b === right[line.right].b))}>Sahkan</button>
     </div>
   )
 }
