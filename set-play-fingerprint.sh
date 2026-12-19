@@ -25,4 +25,4 @@ git push -q origin main
 git add -f dist
 git -c user.email=dev@local -c user.name=Kinderdy commit -qm "deploy: play fingerprint"
 git subtree push --prefix dist origin gh-pages | tail -1
-echo "Siap. Uji: https://shahadahadilah-blip.github.io/kinderdy-kids/.well-known/assetlinks.json"
+echo "Semak juga repositori akar domain. Android membaca https://shahadahadilah-blip.github.io/.well-known/assetlinks.json"

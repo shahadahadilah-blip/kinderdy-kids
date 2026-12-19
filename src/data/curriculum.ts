@@ -1,6 +1,6 @@
 import type { GameSpec, Topic, World } from '../types'
 import { levelTemplate } from '../config'
-import { genAdd, genDiv, genFraction, genMoney, genMul, genNumbers, genPercent, genShapes, genSifirTable, genSub, genTime, staticQ } from './questions'
+import { genAdd, genDiscount, genRatio, genDiv, genFraction, genMoney, genMul, genNumbers, genPercent, genShapes, genSifirTable, genSub, genTime, staticQ } from './questions'
 import { genJawi, genMaster, poolFor } from './jawi'
 
 const G = {
@@ -21,6 +21,24 @@ const M = (band: World['bands'][number], L_: number[]) => L_ // helper no-op unt
 /* ================= MATEMATIK ================= */
 
 const mathTopics: Topic[] = [
+  {
+    id: 't5-diskaun', title: 'Harga selepas diskaun', subtitle: 'Tahun 5 · Wang dan peratus', icon: '🏷️',
+    status: 'live', years: [5], minutes: 6,
+    note: [
+      { kind: 'text', title: 'Apa itu diskaun?', body: 'Diskaun ialah potongan harga. Diskaun 25% bermakna kamu jimat RM25 bagi setiap RM100.' },
+      { kind: 'bullets', title: 'Beg berharga RM80 dengan diskaun 25%', items: ['25% bersamaan satu perempat.', 'Kamu jimat RM80 ÷ 4 = RM20.', 'Kamu bayar RM80 − RM20 = RM60.'] },
+    ],
+    games: [G.quiz()], pool: [], gen: genDiscount,
+  },
+  {
+    id: 't6-nisbah', title: 'Bahagi mengikut nisbah', subtitle: 'Tahun 6 · Nisbah', icon: '🔵',
+    status: 'live', years: [6], minutes: 7,
+    note: [
+      { kind: 'text', title: 'Baca nisbah mengikut urutan', body: 'Nisbah guli merah kepada biru ialah 2 : 3. Bagi setiap 2 biji guli merah, ada 3 biji guli biru.' },
+      { kind: 'bullets', title: 'Jika jumlahnya 30 biji', items: ['Jumlah bahagian = 2 + 3 = 5.', 'Satu bahagian = 30 ÷ 5 = 6 biji.', 'Biru = 3 × 6 = 18 biji. Merah = 2 × 6 = 12 biji.', 'Semak jumlahnya. 18 + 12 = 30.'] },
+    ],
+    games: [G.quiz()], pool: [], gen: genRatio,
+  },
   {
     id: 'kenal-nombor', title: 'Kenal Nombor 1–10', subtitle: 'Kinderdy Junior · Matematik Awal', icon: '🔢',
     status: 'live', minutes: 4,

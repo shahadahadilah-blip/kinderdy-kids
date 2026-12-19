@@ -351,3 +351,33 @@ export function genPercent(d: 1 | 2 | 3, kind: Question['kind']): Question | nul
 }
 
 export const staticQ = { mc, countQ, arrangeQ, matchQ }
+
+export function genDiscount(d: 1 | 2 | 3, kind: Question['kind']): Question | null {
+  if (kind !== 'mc') return null
+  const rate = pick(d === 1 ? [10, 50] : d === 2 ? [20, 25, 40] : [15, 35, 45])
+  const price = 20 * rnd(2, 6 * d)
+  const saving = price * rate / 100
+  const net = price - saving
+  return {
+    id: qid(), kind, d,
+    prompt: `Harga asal sebuah beg ialah RM${price}. Selepas diskaun ${rate}%, berapakah harga yang perlu dibayar (RM)?`,
+    ...options(net, [price, price + saving, net + 1]),
+    hint: 'Cari nilai diskaun dahulu. Tolak nilai itu daripada harga asal.',
+    explain: `Diskaun = ${rate} ÷ 100 × RM${price} = RM${saving}. Harga akhir = RM${price} − RM${saving} = RM${net}.`,
+  }
+}
+
+export function genRatio(d: 1 | 2 | 3, kind: Question['kind']): Question | null {
+  if (kind !== 'mc') return null
+  const red = rnd(1, 2 * d)
+  const blue = red + rnd(1, 3 * d)
+  const unit = rnd(2, 8 * d)
+  const total = (red + blue) * unit
+  return {
+    id: qid(), kind, d,
+    prompt: `Ada ${total} biji guli merah dan biru. Nisbah merah kepada biru ialah ${red} : ${blue}. Berapa biji guli biru?`,
+    ...options(blue * unit, [red * unit, blue * unit - 1, total]),
+    hint: 'Bahagi jumlah guli dengan jumlah bahagian. Darab hasilnya dengan bilangan bahagian biru.',
+    explain: `Satu bahagian = ${total} ÷ (${red} + ${blue}) = ${unit}. Guli biru = ${blue} × ${unit} = ${blue * unit} biji.`,
+  }
+}
