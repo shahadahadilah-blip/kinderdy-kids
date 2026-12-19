@@ -20,6 +20,7 @@ try {
       for (const difficulty of [1, 2, 3]) {
         const questions = buildSet(access.topic, kindsFor(access.topic), 20, difficulty)
         assert.equal(questions.length, 20)
+        assert.equal(new Set(questions.map(q => q.emoji)).size, 20)
         for (const question of questions) {
           assert(question.emoji && question.n >= 1 && question.n <= limit)
           assert.equal(new Set(question.options).size, 4)

@@ -397,11 +397,20 @@ export function genDecimal(d: 1 | 2 | 3, kind: Question['kind']): Question | nul
 
 
 export function visualCounting(limit: number): NonNullable<import('../types').Topic['gen']> {
-  const objects = [['🍎', 'epal'], ['⭐', 'bintang'], ['🐟', 'ikan'], ['⚽', 'bola']]
+  const groups = [
+    [['🐱','kucing'], ['🐶','anjing'], ['🐼','panda'], ['🐰','arnab'], ['🐯','harimau'], ['🐵','monyet']],
+    [['🔵','bulatan biru'], ['🔺','segi tiga merah'], ['🟨','segi empat sama kuning'], ['🔶','bentuk berlian'], ['⭐','bentuk bintang'], ['💜','bentuk hati']],
+    [['🐟','ikan'], ['🦋','rama-rama'], ['🐢','kura-kura'], ['🌵','kaktus'], ['🌻','bunga matahari'], ['🌳','pokok']],
+    [['⚽','bola'], ['✏️','pensel'], ['🚗','kereta'], ['🪑','kerusi'], ['📘','buku'], ['🥄','sudu']],
+  ].map(group => shuffle(group))
+  const order = shuffle(groups)
+  let turn = 0
   const numbers = Array.from({ length: limit }, (_, index) => index + 1)
   return (difficulty, kind) => {
     if (kind !== 'count') return null
-    const [emoji, name] = pick(objects)
+    const group = order[turn % order.length]
+    const [emoji, name] = group[Math.floor(turn / order.length) % group.length]
+    turn++
     const quantity = pick(numbers)
     return {
       ...countQ(emoji, quantity, difficulty),

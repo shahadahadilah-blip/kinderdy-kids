@@ -29,8 +29,9 @@ export function SessionScreen({
 }) {
   const p = useProgress()
   const cfg = useMemo(() => testConfig(age), [age])
-  const n = mode === 'test' ? cfg.n : Math.max(4, Math.min(6, cfg.n))
-  const qs = useMemo(() => buildSet(topic, kindsFor(topic), n, 2, true), [topic.id, n, mode])
+  const countingPractice = mode === 'practice' && age <= 5 && topic.id === 'kenal-nombor'
+  const n = countingPractice ? 12 : mode === 'test' ? cfg.n : Math.max(4, Math.min(6, cfg.n))
+  const qs = useMemo(() => buildSet(topic, kindsFor(topic), n, 2, true), [topic.id, age, n, mode])
 
   const [phase, setPhase] = useState<'intro' | 'play' | 'done'>('intro')
   const [idx, setIdx] = useState(0)
