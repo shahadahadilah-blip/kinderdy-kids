@@ -213,6 +213,10 @@ export function genShapes(d: 1 | 2 | 3, kind: Question['kind']): Question | null
 }
 
 
+function multiplicationPairs(base: number, factor: number) {
+  return [factor, factor + 1, factor + 2].map(n => ({ a: `${base} × ${n}`, b: String(base * n) }))
+}
+
 export function genMul(d: 1 | 2 | 3, kind: Question['kind']): Question | null {
   const a = d === 1 ? rnd(2, 5) : d === 2 ? rnd(2, 9) : rnd(11, 25)
   const b = d === 1 ? rnd(2, 5) : d === 2 ? rnd(2, 9) : rnd(2, 9)
@@ -221,7 +225,7 @@ export function genMul(d: 1 | 2 | 3, kind: Question['kind']): Question | null {
     return arrangeQ('Susun kad supaya ayat darab ini betul', [String(a), '×', String(b), '=', String(res)], `${a} × ${b} = ${res}`, 'Darab ialah tambah berulang.', `${a} × ${b} = ${res}.`, d)
   }
   if (kind === 'count') return countQ('🍬', Math.min(a, 10), d)
-  if (kind === 'match') return matchQ('Padankan ayat darab dengan jawapannya', [{ a: `${a} × ${b}`, b: String(res) }, { a: `${a} × 2`, b: String(a * 2) }, { a: `${a} × 3`, b: String(a * 3) }], 'Kira satu set dahulu.', 'Darab ialah tambah berulang.', d)
+  if (kind === 'match') return matchQ('Padankan ayat darab dengan jawapannya', multiplicationPairs(a, b), 'Kira satu set dahulu.', 'Darab ialah tambah berulang.', d)
   return {
     id: qid(), kind: 'mc', d, prompt: `${a} × ${b} = ?`,
     ...options(res, [res + a, res - b, res + b, res + 1]),
@@ -238,7 +242,7 @@ export function genDiv(d: 1 | 2 | 3, kind: Question['kind']): Question | null {
     return arrangeQ('Susun kad supaya ayat bahagi ini betul', [String(a), '÷', String(b), '=', String(q2)], `${a} ÷ ${b} = ${q2}`, 'Bahagi ialah songsangan darab.', `${a} ÷ ${b} = ${q2} kerana ${q2} × ${b} = ${a}.`, d)
   }
   if (kind === 'count') return countQ('🍪', Math.min(b, 12), d)
-  if (kind === 'match') return matchQ('Padankan ayat bahagi dengan jawapannya', [{ a: `${a} ÷ ${b}`, b: String(q2) }, { a: `${a} ÷ ${q2}`, b: String(b) }, { a: `${b} × ${q2}`, b: String(a) }], 'Guna fakta darab.', 'Bahagi ialah songsangan darab.', d)
+  if (kind === 'match') return matchQ('Padankan ayat bahagi dengan jawapannya', [q2, q2 + 1, q2 + 2].map(n => ({ a: `${n * b} ÷ ${b}`, b: String(n) })), 'Guna fakta darab.', 'Bahagi ialah songsangan darab.', d)
   return {
     id: qid(), kind: 'mc', d, prompt: `${a} ÷ ${b} = ?`,
     ...options(q2, [q2 + 1, q2 - 1, q2 + 2, q2 + 3].filter((x) => x > 0)),
@@ -255,7 +259,7 @@ export function genInteger(d: 1 | 2 | 3, kind: Question['kind']): Question | nul
     return arrangeQ('Susun integer ini dari kecil ke besar', ['-7', '-2', '0', '4', '9'], '-7 -2 0 4 9', 'Nombor negatif lebih kecil.', 'Urutan: −7 < −2 < 0 < 4 < 9.', d)
   }
   if (kind === 'match') {
-    return matchQ('Padankan operasi dengan hasilnya', [{ a: '−3 + 5', b: '2' }, { a: '−4 − 2', b: '−6' }, { a: '−2 × 3', b: '−6' }], 'Garis nombor membantu.', 'Tambah positif bergerak ke kanan; tolak bergerak ke kiri.', d)
+    return matchQ('Padankan operasi dengan hasilnya', [{ a: '−3 + 5', b: '2' }, { a: '−4 − 2', b: '−6' }, { a: '−2 × 4', b: '−8' }], 'Garis nombor membantu.', 'Tambah positif bergerak ke kanan; tolak bergerak ke kiri.', d)
   }
   const sum = a + b
   if (kind === 'count') {
@@ -286,11 +290,7 @@ export function genSifirTable(lo: number, hi: number) {
     }
     if (kind === 'count') return countQ('⭐', Math.min(t, 10), d)
     if (kind === 'match') {
-      return matchQ('Padankan sifir dengan jawapannya', [
-        { a: `${t} × ${m}`, b: String(res) },
-        { a: `${t} × 2`, b: String(t * 2) },
-        { a: `${t} × 5`, b: String(t * 5) },
-      ], 'Ingat sifir 2 dan sifir 5 dahulu.', `${t} × ${m} = ${res}.`, d)
+      return matchQ('Padankan sifir dengan jawapannya', multiplicationPairs(t, m), 'Ingat sifir 2 dan sifir 5 dahulu.', `${t} × ${m} = ${res}.`, d)
     }
     return {
       id: qid(), kind: 'mc', d, prompt: `${t} × ${m} = ?`,
@@ -307,7 +307,7 @@ export function genSifir(d: 1 | 2 | 3, kind: Question['kind']): Question | null 
   const res = t * m
   if (kind === 'arrange') return arrangeQ('Susun kad supaya ayat sifir ini betul', [String(t), '×', String(m), '=', String(res)], `${t} × ${m} = ${res}`, 'Sifir ialah tambah berulang.', `${t} × ${m} = ${res}.`, d)
   if (kind === 'count') return countQ('⭐', Math.min(t, 10), d)
-  if (kind === 'match') return matchQ('Padankan sifir dengan jawapannya', [{ a: `${t} × ${m}`, b: String(res) }, { a: `${t} × 3`, b: String(t * 3) }, { a: `${t} × 4`, b: String(t * 4) }], 'Guna sifir yang kamu hafal.', `${t} × ${m} = ${res}.`, d)
+  if (kind === 'match') return matchQ('Padankan sifir dengan jawapannya', multiplicationPairs(t, m), 'Guna sifir yang kamu hafal.', `${t} × ${m} = ${res}.`, d)
   return {
     id: qid(), kind: 'mc', d, prompt: `${t} × ${m} = ?`,
     ...options(res, [res + t, Math.max(0, res - t), res + 1, res - 1]),
@@ -320,7 +320,7 @@ export function genFraction(d: 1 | 2 | 3, kind: Question['kind']): Question | nu
   const den = d === 1 ? rnd(2, 4) : d === 2 ? rnd(4, 8) : rnd(5, 12)
   const num = rnd(1, den - 1)
   if (kind === 'match') {
-    return matchQ('Padankan pecahan dengan sebutannya', [{ a: `${num}/${den}`, b: `pengangka ${num}, penyebut ${den}` }, { a: '1/2', b: 'satu perdua' }, { a: '1/4', b: 'satu perempat' }], 'Nombor atas = pengangka, bawah = penyebut.', 'Pecahan ditulis pengangka/penyebut.', d)
+    return matchQ('Padankan pecahan dengan sebutannya', [{ a: '1/3', b: 'satu pertiga' }, { a: '1/2', b: 'satu perdua' }, { a: '1/4', b: 'satu perempat' }], 'Nombor atas = pengangka, bawah = penyebut.', 'Pecahan ditulis pengangka/penyebut.', d)
   }
   if (kind === 'arrange') {
     return arrangeQ('Susun pecahan dari kecil ke besar', ['1/4', '1/3', '1/2', '3/4'], '1/4 1/3 1/2 3/4', 'Penyebut besar = bahagian kecil.', '1/4 < 1/3 < 1/2 < 3/4.', d)

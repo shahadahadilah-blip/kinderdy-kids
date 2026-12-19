@@ -16,9 +16,8 @@ try {
     for (const topic of topicsFor(scienceWorld, age)) {
       assert(guardTopic(topic.id, age).ok)
       for (const question of buildSet(topic, kindsFor(topic), 6, 2)) {
-        assert(question.pictureMatch)
-        assert.equal(question.prompt, question.options[question.answer])
-        assert(question.options.every(option => /\p{Extended_Pictographic}/u.test(option)))
+        assert.equal(question.kind, 'match')
+        assert(question.pairs.every(pair => pair.a === pair.b && /\p{Extended_Pictographic}/u.test(pair.a)))
       }
     }
     assert(!guardTopic('anggota-badan', age).ok)
@@ -27,11 +26,11 @@ try {
   assert(guardTopic('anggota-badan', 6).ok && guardTopic('haiwan', 6).ok)
   const malay = WORLDS.find(world => world.id === 'bm')
   const firstLetters = topicsFor(malay, 4)
-  assert.equal(firstLetters.flatMap(topic => topic.pool.map(q => q.letterTarget)).join(''), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+  assert.equal(firstLetters.flatMap(topic => topic.pool.map(q => q.pairs[0].a)).join(''), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
   for (const topic of firstLetters) {
     assert(guardTopic(topic.id, 4).ok)
     assert(!guardTopic(topic.id, 5).ok)
-    for (const q of topic.pool) assert.equal(q.options[q.answer], q.letterTarget)
+    for (const q of topic.pool) assert(q.kind === "match" && q.pairs.every(pair => pair.a === pair.b))
   }
   for (const [age, limit] of [[4, 5], [5, 10]]) {
     const maths = WORLDS.find(world => world.id === 'math')

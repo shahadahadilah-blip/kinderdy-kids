@@ -254,6 +254,15 @@ const mathTopics: Topic[] = [
 
 /* ================= BAHASA MELAYU ================= */
 
+function identicalPairs(items: string[], label: string) {
+  return items.map((item, index) => {
+    const next = items[(index + 1) % items.length]
+    return staticQ.matchQ(`Padankan ${label} yang sama: ${item} dan ${next}`,
+      [{ a: item, b: item }, { a: next, b: next }],
+      '👈 → 👉', `${item} → ${item} · ${next} → ${next}`, 1)
+  })
+}
+
 const alphabetGroups = ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVWXYZ']
 const alphabetExamples = ['🐔 ayam', '⚽ bola', '🐛 cacing', '🍃 daun', '🍎 epal', '📁 fail', '🐘 gajah', '🐯 harimau', '🐟 ikan', '⏰ jam', '🐱 kucing', '🕯️ lilin', '👁️ mata', '🍍 nanas', '🧠 otak', '🍌 pisang', 'qari', '🍞 roti', '🥛 susu', '🥚 telur', '🐍 ular', '🚐 van', '🎨 warna', 'xilofon', '🪀 yoyo', '🦓 zebra']
 const alphabetTopics: Topic[] = alphabetGroups.map(group => {
@@ -266,11 +275,7 @@ const alphabetTopics: Topic[] = alphabetGroups.map(group => {
       kind: 'text', title: letter + '   ' + letter.toLowerCase(),
       body: alphabetExamples[letter.charCodeAt(0) - 65],
     })),
-    games: [G.quiz()], pool: letters.map(letter => ({
-      ...staticQ.mc('Cari huruf ' + letter, letter, letters.filter(other => other !== letter),
-        'Lihat bentuk huruf. Pilih yang sama.', 'Ini huruf ' + letter + '.', 1),
-      letterTarget: letter,
-    })),
+    games: [G.match()], pool: identicalPairs(letters, 'huruf'),
   }
 })
 
@@ -336,12 +341,7 @@ const pictureScience: Topic[] = [
 ].map(({ id, title, icon, pictures }) => ({
   id, title, icon, subtitle: 'Sains Awal · Lihat dan sentuh', status: 'live', minutes: 3,
   note: [{ kind: 'text', title: pictures[0] + ' → ' + pictures[0], body: '👀   →   👆' }],
-  games: [G.quiz()],
-  pool: pictures.map(picture => ({
-    ...staticQ.mc(picture, picture, pictures.filter(other => other !== picture),
-      'Sentuh gambar yang sama.', picture + ' ✓', 1),
-    pictureMatch: true,
-  })),
+  games: [G.match()], pool: identicalPairs(pictures, 'gambar'),
 }))
 
 const sainsTopics: Topic[] = [
