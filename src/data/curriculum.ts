@@ -1,3 +1,4 @@
+import { englishTopics, historyTopics, geographyTopics, islamTopics } from './starterSubjects'
 import { bahasa, science } from './lessons'
 import type { GameSpec, Topic, World } from '../types'
 import { levelTemplate } from '../config'
@@ -484,21 +485,21 @@ export const WORLDS: World[] = [
   },
   {
     id: 'bi', subject: 'Bahasa Inggeris', name: 'English Adventure', icon: '🧭',
-    blurb: 'English through play — struktur dwibahasa disediakan.',
+    blurb: 'Dengar nama haiwan dalam bahasa Inggeris dan cuba padankan kad.',
     colorA: '#4F7CFF', colorB: '#8B5CF6',
-    bands: ['junior', 'explorer'], topics: [], status: 'soon',
+    bands: ['junior', 'explorer'], topics: englishTopics, status: 'live',
   },
   {
     id: 'sejarah', subject: 'Sejarah', name: 'Time Travel', icon: '⏳',
     blurb: 'Melancong ke masa lalu Malaysia.',
     colorA: '#FFB020', colorB: '#FF6B6B',
-    bands: ['explorer'], topics: [], status: 'soon',
+    bands: ['explorer'], topics: historyTopics, status: 'live',
   },
   {
     id: 'geografi', subject: 'Geografi', name: 'Earth Explorer', icon: '🌍',
     blurb: 'Peta, cuaca dan bumi kita.',
     colorA: '#2BC4A6', colorB: '#4F7CFF',
-    bands: ['explorer'], topics: [], status: 'soon',
+    bands: ['explorer'], topics: geographyTopics, status: 'live',
   },
   {
     id: 'jawi', subject: 'Pendidikan Islam · Jawi', name: 'Jawi Adventure', icon: '✒️',
@@ -510,7 +511,7 @@ export const WORLDS: World[] = [
     id: 'pi', subject: 'Pendidikan Islam', name: 'Nur Islam', icon: '🕌',
     blurb: 'Asas akidah, ibadah dan akhlak.',
     colorA: '#38BDF8', colorB: '#3DDC97',
-    bands: ['junior', 'explorer'], topics: [], status: 'soon',
+    bands: ['junior', 'explorer'], topics: islamTopics, status: 'live',
   },
 ]
 

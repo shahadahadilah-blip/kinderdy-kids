@@ -13,7 +13,7 @@ export type Band = {
 export type Source = { label: string; ref: string; verified: boolean }
 
 export type NoteBlock =
-  | { kind: 'text'; title: string; body: string }
+  | { kind: 'text'; title: string; body: string; spokenLanguage?: string }
   | { kind: 'bullets'; title: string; items: string[] }
   | { kind: 'count'; title: string; body: string; emoji: string; n: number }
   | { kind: 'sum'; title: string; body: string; a: number; b: number; op: '+' | '-'; emoji: string }

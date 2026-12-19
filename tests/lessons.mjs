@@ -11,6 +11,23 @@ try {
   const { JAWI_WORDS, jawiOf } = await load('data/jawi')
   const { JAWI_QUESTIONS } = await load('data/jawiQuestions')
   const { guardTopic } = await load('lib/contentApi')
+  for (const id of ['bi', 'pi', 'sejarah', 'geografi']) {
+    const world = WORLDS.find(candidate => candidate.id === id)
+    assert.equal(world.status, 'live')
+    for (let age = 4; age <= 12; age++) {
+      const topics = topicsFor(world, age)
+      const min = id === 'sejarah' ? 10 : id === 'geografi' ? 7 : 4
+      assert.equal(topics.length, age >= min ? 1 : 0)
+      for (const topic of topics) {
+        assert(guardTopic(topic.id, age).ok)
+        for (const q of topic.pool) {
+          assert.equal(q.kind, 'match')
+          assert.equal(new Set(q.pairs.map(p => p.b)).size, q.pairs.length)
+          if (age <= 6) assert(q.pairs.every(p => p.a === p.b && /\p{Extended_Pictographic}/u.test(p.a)))
+        }
+      }
+    }
+  }
   const scienceWorld = WORLDS.find(world => world.id === 'sains')
   for (const age of [4, 5]) {
     for (const topic of topicsFor(scienceWorld, age)) {

@@ -194,14 +194,14 @@ class KinderdyAudio {
     if (name) this.speak(name)
   }
 
-  speak(text: string) {
+  speak(text: string, language = 'ms-MY') {
     if (!('speechSynthesis' in window)) return
     window.speechSynthesis.cancel()
     const u = new SpeechSynthesisUtterance(text)
-    u.lang = 'ms-MY'
+    u.lang = language
     u.rate = 0.92
     u.pitch = 1.05
-    const v = window.speechSynthesis.getVoices().find((x) => x.lang?.toLowerCase().startsWith('ms'))
+    const v = window.speechSynthesis.getVoices().find((x) => x.lang?.toLowerCase().startsWith(language.slice(0, 2).toLowerCase()))
     if (v) u.voice = v
     window.speechSynthesis.speak(u)
   }

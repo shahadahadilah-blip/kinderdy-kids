@@ -501,7 +501,7 @@ function MatchGame({ q, state, onAnswer }: { q: Question; state: string; onAnswe
           </div>
         ))}
         <svg aria-hidden="true" className="pair-lines" viewBox={`0 0 100 ${pairs.length * 100}`} preserveAspectRatio="none">
-          {lines.map(line => <line key={line.left} x1="0" x2="100"
+          {lines.map(line => <line pathLength="1" key={line.left} x1="0" x2="100"
             y1={line.left * 100 + 50} y2={line.right * 100 + 50}
             stroke="currentColor" strokeWidth="3" vectorEffect="non-scaling-stroke" />)}
         </svg>

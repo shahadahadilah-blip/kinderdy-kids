@@ -712,3 +712,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -.
 .pair-row { display: flex; align-items: stretch; justify-content: space-between; padding-block: 4px; }
 .pair-row .match-item { width: 36%; min-height: 48px; overflow-wrap: anywhere; }
 .pair-lines { position: absolute; left: 36%; width: 28%; height: 100%; pointer-events: none; color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pair-lines line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw-pair 180ms ease-out; }
+  @keyframes draw-pair { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}

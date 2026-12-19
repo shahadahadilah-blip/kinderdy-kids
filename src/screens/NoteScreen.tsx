@@ -112,6 +112,10 @@ export function NoteScreen({ topic, onBack, onGame, onDone }: { topic: Topic; on
     if (topic.note.length && i === topic.note.length - 1) onDone()
   }, [i, topic.id])
   const block = topic.note[i]
+  const readCard = () => {
+    if (block.kind === 'text' && block.spokenLanguage) audio.speak(block.body, block.spokenLanguage)
+    else audio.speak(speakText(block))
+  }
   const last = i === topic.note.length - 1
   const tilt = useMemo<Mood>(() => (['happy', 'reading', 'thinking', 'celebrating'] as Mood[])[i % 4], [i])
 
@@ -122,7 +126,7 @@ export function NoteScreen({ topic, onBack, onGame, onDone }: { topic: Topic; on
       <TopBar
         onBack={onBack}
         title={topic.title}
-        right={<button className="icon-btn" aria-label="Dengar penerangan" onClick={() => { audio.sfx('click'); audio.speak(topic.title + '. ' + speakText(block)) }}>🔊</button>}
+        right={<button className="icon-btn" aria-label="Dengar penerangan" onClick={() => { audio.sfx('click'); readCard() }}>🔊</button>}
       />
 
       <div className="wrap" style={{ marginTop: 6 }}>
@@ -158,7 +162,7 @@ export function NoteScreen({ topic, onBack, onGame, onDone }: { topic: Topic; on
           <div style={{ fontSize: 13, fontWeight: 700 }}>
             {last ? 'Dah faham? Cuba permainan topik ini!' : 'Sentuh objek dan dengar penerangan. Kemudian tekan Seterusnya.'}
           </div>
-          <button className="btn btn-ghost btn-block" onClick={() => { audio.sfx('click'); audio.speak(speakText(block)) }}>🔊 Dengar Penerangan</button>
+          <button className="btn btn-ghost btn-block" onClick={() => { audio.sfx('click'); readCard() }}>🔊 Dengar Penerangan</button>
         </div>
       </div>
 
