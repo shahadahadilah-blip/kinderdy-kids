@@ -28,7 +28,19 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /kinderdy-kids/
-      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Install Android SDK
+        run: |
+          sdk="$RUNNER_TEMP/kinderdy-sdk"
+          mkdir -p "$sdk/platforms" "$sdk/build-tools"
+          curl -fsSL --retry 3 https://dl.google.com/android/repository/platform-36_r02.zip -o "$sdk/platform.zip"
+          curl -fsSL --retry 3 https://dl.google.com/android/repository/build-tools_r35_linux.zip -o "$sdk/build-tools.zip"
+          cd "$sdk"
+          printf '%s\n' '2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576  platform.zip' '2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc  build-tools.zip' | sha1sum -c
+          unzip -q platform.zip -d platforms
+          unzip -q build-tools.zip -d build-tools
+          mv build-tools/android-15 build-tools/35.0.0
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - run: gradle -p android :app:bundleRelease
       - name: Verify and package the candidate
         run: |
