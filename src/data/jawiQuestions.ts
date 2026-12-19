@@ -65,7 +65,7 @@ export const JAWI_QUESTIONS: JawiQuestionRecord[] = [
   },
   {
     id: 'JW-006', subject: 'Pendidikan Islam', topic: 'Jawi', year: 1, gameType: 'split', difficulty: 1,
-    rumi: 'roti', jawi: 'روتی', letters: ['ر', 'و', 'ت', 'ي'],
+    rumi: 'roti', jawi: 'روتي', letters: ['ر', 'و', 'ت', 'ي'],
     answer: 0, explanation: 'ROTI dieja ر + و + ت + ي. ر tidak bersambung dengan و.',
     audio: { word: 'roti' }, reviewStatus: 'pending_human',
   },
@@ -77,8 +77,8 @@ export const JAWI_QUESTIONS: JawiQuestionRecord[] = [
   },
   {
     id: 'JW-008', subject: 'Pendidikan Islam', topic: 'Jawi', year: 2, gameType: 'split', difficulty: 3,
-    rumi: 'mangga', jawi: 'ماڠݢا', letters: ['م', 'ا', 'ڠ', 'ݢ', 'ا'],
-    answer: 0, explanation: 'MANGGA dieja م + ا + ڠ + ݢ + ا.',
+    rumi: 'mangga', jawi: 'مڠݢ', letters: ['م', 'ڠ', 'ݢ'],
+    answer: 0, explanation: 'MANGGA dieja م + ڠ + ݢ.',
     audio: { word: 'mangga' }, reviewStatus: 'pending_human',
   },
   {
@@ -101,8 +101,8 @@ export const JAWI_QUESTIONS: JawiQuestionRecord[] = [
   },
   {
     id: 'JW-012', subject: 'Pendidikan Islam', topic: 'Jawi', year: 2, gameType: 'join', difficulty: 3,
-    rumi: 'nyamuk', jawi: 'ڽاموک', letters: ['ڽ', 'ا', 'م', 'و', 'ک'],
-    answer: 0, explanation: 'NYAMUK dieja ڽ + ا + م + و + ک → ڽاموک.',
+    rumi: 'nyamuk', jawi: 'ڽاموق', letters: ['ڽ', 'ا', 'م', 'و', 'ق'],
+    answer: 0, explanation: 'NYAMUK dieja ڽ + ا + م + و + ق → ڽاموق.',
     audio: { word: 'nyamuk' }, reviewStatus: 'pending_human',
   },
   {

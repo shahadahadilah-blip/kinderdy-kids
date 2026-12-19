@@ -45,6 +45,8 @@ const initialState = (): State => ({
 
 const uid = () => `c${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36).slice(-4)}`
 
+let unsaved = false
+let readFailed = false
 function load(): State {
   try {
     const raw2 = localStorage.getItem(KEY_V2) ?? localStorage.getItem(LEGACY_V2)
@@ -77,7 +79,8 @@ function load(): State {
       }
     }
   } catch {
-    /* storan tidak tersedia */
+    readFailed = true
+    unsaved = true
   }
   return initialState()
 }
@@ -107,9 +110,15 @@ function commit() {
   state = { ...state, updatedAt: new Date().toISOString() }
   snapshot = buildSnapshot()
   try {
+    // Never replace an unread profile with a fresh session.
+    if (readFailed && [KEY_V2, LEGACY_V2, KEY_V1].some(key => localStorage.getItem(key) !== null)) {
+      throw new Error('Existing progress was not loaded')
+    }
+    readFailed = false
     localStorage.setItem(KEY_V2, JSON.stringify(state))
+    unsaved = false
   } catch {
-    /* mod private — kekal dalam memori */
+    unsaved = true
   }
   listeners.forEach((l) => l())
 }
@@ -138,6 +147,9 @@ export const parentSession = {
 export type VerifyResult = { ok: true } | { ok: false; reason: 'wrong' | 'locked' | 'noparent'; failsLeft?: number; lockMs?: number }
 
 export const store = {
+  failedToLoad: () => readFailed,
+  hasUnsavedChanges: () => unsaved,
+  retrySave: commit,
   get: () => snapshot,
   subscribe(fn: () => void) {
     listeners.add(fn)

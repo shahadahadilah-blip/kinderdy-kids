@@ -33,7 +33,10 @@ export function buildSet(topic: Topic, kinds: QKind[], n: number, d: 1 | 2 | 3, 
   for (let i = 0; i < n; i++) {
     const kind = mix ? usable[i % usable.length] : usable[0]
     let q: Question | null = topic.gen ? topic.gen(d, kind) : null
-    if (!q) q = pickFromPool(topic.pool, kind, d) ?? pickFromPool(topic.pool, kind)
+    if (!q) {
+      const unused = topic.pool.filter(item => !out.some(prev => prev.prompt === item.prompt))
+      q = pickFromPool(unused, kind, d) ?? pickFromPool(topic.pool, kind, d)
+    }
     if (!q && topic.gen) q = topic.gen(d, 'mc')
     if (!q) q = topic.pool[i % Math.max(1, topic.pool.length)] ?? null
     if (q) out.push({ ...q, id: `${q.id}-s${i}` })

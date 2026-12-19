@@ -1,6 +1,7 @@
+import { bahasa, science } from './lessons'
 import type { GameSpec, Topic, World } from '../types'
 import { levelTemplate } from '../config'
-import { genAdd, genDiscount, genRatio, genDiv, genFraction, genMoney, genMul, genNumbers, genPercent, genShapes, genSifirTable, genSub, genTime, staticQ } from './questions'
+import { genAdd, genDecimal, genDiscount, genRatio, genDiv, genFraction, genMoney, genMul, genNumbers, genPercent, genShapes, genSifirTable, genSub, genTime, staticQ } from './questions'
 import { genJawi, genMaster, poolFor } from './jawi'
 
 const G = {
@@ -210,8 +211,8 @@ const mathTopics: Topic[] = [
       { kind: 'text', title: 'Titik perpuluhan', body: 'RM3.50 bermaksud 3 ringgit 50 sen. Digit selepas titik ialah persepuluh dan perseratus.' },
       { kind: 'bullets', title: 'Tambah & tolak', items: ['Susun titik perpuluhan selari.', 'Tambah digit dari kanan.', 'Contoh: 2.5 + 1.3 = 3.8'] },
     ],
-    games: [G.quiz([4, 5, 5]), G.arrange(), G.mixed()],
-    pool: [], gen: genNumbers,
+    games: [G.quiz([4, 5, 5])],
+    pool: [], gen: genDecimal,
   },
   /* ---------- SIFIR: hafal + latihan ---------- */
   {
@@ -254,6 +255,7 @@ const mathTopics: Topic[] = [
 /* ================= BAHASA MELAYU ================= */
 
 const bmTopics: Topic[] = [
+  ...bahasa,
   {
     id: 'huruf-az', title: 'Huruf A–Z', subtitle: 'Kinderdy Junior · Bahasa Melayu', icon: '🔤',
     status: 'live', minutes: 4,
@@ -303,15 +305,12 @@ const bmTopics: Topic[] = [
       { id: 't1d', kind: 'mc', d: 3, prompt: 'Antara berikut, yang manakah ayat?', options: ['Ali bermain bola.', 'bola Ali', 'bermain', 'Ali bola'], answer: 0, hint: 'Ayat mesti ada subjek dan predikat.', explain: '"Ali bermain bola." ialah ayat lengkap.' },
     ],
   },
-  {
-    id: 'kata-nama', title: 'Kata Nama', subtitle: 'Tahun 2 · Bahasa Melayu KSSR', icon: '🏷️',
-    status: 'soon', years: [2], minutes: 6, note: [], games: [], pool: [],
-  },
 ]
 
 /* ================= SAINS ================= */
 
 const sainsTopics: Topic[] = [
+  ...science,
   {
     id: 'anggota-badan', title: 'Anggota Badan', subtitle: 'Kinderdy Junior · Sains Awal', icon: '🧍',
     status: 'live', minutes: 4,
@@ -328,14 +327,6 @@ const sainsTopics: Topic[] = [
       { id: 's4', kind: 'arrange', d: 2, prompt: 'Susun dari atas ke bawah', tokens: ['Kepala', 'Badan', 'Kaki'], text: 'Kepala Badan Kaki', hint: 'Kepala paling atas.', explain: 'Urutan badan: kepala, badan, kaki.' },
       { id: 's5', kind: 'mc', d: 3, prompt: 'Mengapa kita perlu memberus gigi?', options: ['Supaya gigi bersih dan sihat', 'Supaya rambut panjang', 'Supaya mata terang', 'Supaya kuku kuat'], answer: 0, hint: 'Fikir tentang kebersihan.', explain: 'Memberus gigi mencegah kerosakan gigi.' },
     ],
-  },
-  {
-    id: 'haiwan', title: 'Haiwan di Sekeliling', subtitle: 'Kinderdy Junior · Sains Awal', icon: '🐾',
-    status: 'soon', minutes: 5, note: [], games: [], pool: [],
-  },
-  {
-    id: 'tumbuhan', title: 'Tumbuhan', subtitle: 'Tahun 1–2 · Sains KSSR', icon: '🌱',
-    status: 'soon', years: [1, 2], minutes: 6, note: [], games: [], pool: [],
   },
 ]
 

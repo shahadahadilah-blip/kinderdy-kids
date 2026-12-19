@@ -166,6 +166,14 @@ export default function App() {
         ))}
       </div>
 
+      {store.hasUnsavedChanges() && (
+        <div role="alert" style={{ position: 'relative', zIndex: 10, padding: 12, background: '#fff2bc', color: '#392600' }}>
+          {store.failedToLoad()
+            ? 'Profil lama tidak dapat dibaca. Semak akses storan sebelum meneruskan. '
+            : 'Kemajuan mungkin hilang jika aplikasi ditutup. Semak ruang storan. '}
+          <button className="btn btn-primary" onClick={store.retrySave}>Cuba simpan lagi</button>
+        </div>
+      )}
       {needsSetup && route.k !== 'parent' ? (
         <SetupScreen onDone={() => { go({ k: 'worlds' }); audio.play(track, true) }} />
       ) : needsProfile && route.k !== 'parent' ? (

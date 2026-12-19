@@ -16,7 +16,7 @@ export type JawiWord = { rumi: string; letters: string[]; d: 1 | 2 | 3; note?: s
 /** Bank perkataan — setiap satu disimpan sebagai huruf berasingan supaya boleh
  *  dipaparkan bercerai (split) atau dicantum (join) tanpa meneka dari kod Unicode. */
 export const JAWI_WORDS: JawiWord[] = [
-  { rumi: 'bas', letters: ['ب', 'ا', 'س'], d: 1 },
+  { rumi: 'bas', letters: ['ب', 'س'], d: 1 },
   { rumi: 'baju', letters: ['ب', 'ا', 'ج', 'و'], d: 1 },
   { rumi: 'buku', letters: ['ب', 'و', 'ک', 'و'], d: 1 },
   { rumi: 'bola', letters: ['ب', 'و', 'ل', 'ا'], d: 1 },
@@ -31,7 +31,7 @@ export const JAWI_WORDS: JawiWord[] = [
   { rumi: 'meja', letters: ['م', 'ي', 'ج', 'ا'], d: 2 },
   { rumi: 'lori', letters: ['ل', 'و', 'ر', 'ي'], d: 2 },
   { rumi: 'rumah', letters: ['ر', 'و', 'م', 'ه'], d: 2 },
-  { rumi: 'bapa', letters: ['ب', 'ا', 'ڤ', 'ا'], d: 2 },
+  { rumi: 'bapa', letters: ['ب', 'ا', 'ڤ'], d: 2 },
   { rumi: 'ibu', letters: ['ا', 'ي', 'ب', 'و'], d: 2 },
   { rumi: 'kaki', letters: ['ک', 'ا', 'ک', 'ي'], d: 2 },
   { rumi: 'sapu', letters: ['س', 'ا', 'ڤ', 'و'], d: 2 },
@@ -41,8 +41,8 @@ export const JAWI_WORDS: JawiWord[] = [
   { rumi: 'sekolah', letters: ['س', 'ک', 'و', 'ل', 'ه'], d: 3 },
   { rumi: 'pintu', letters: ['ڤ', 'ي', 'ن', 'ت', 'و'], d: 3 },
   { rumi: 'kucing', letters: ['ک', 'و', 'چ', 'ي', 'ڠ'], d: 3 },
-  { rumi: 'mangga', letters: ['م', 'ا', 'ڠ', 'ݢ', 'ا'], d: 3 },
-  { rumi: 'nyamuk', letters: ['ڽ', 'ا', 'م', 'و', 'ک'], d: 3 },
+  { rumi: 'mangga', letters: ['م', 'ڠ', 'ݢ'], d: 3 },
+  { rumi: 'nyamuk', letters: ['ڽ', 'ا', 'م', 'و', 'ق'], d: 3 },
 ]
 
 export const jawiOf = (w: JawiWord) => w.letters.join('')

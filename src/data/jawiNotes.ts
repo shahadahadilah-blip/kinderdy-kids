@@ -87,7 +87,7 @@ export type JawiDigraph = {
 
 export const JAWI_DIGRAPHS: JawiDigraph[] = [
   { rumi: 'ng', jawi: 'ڠ', nama: 'nga', imej: '😮', kunci: 'tiga titik di atas — mulut menganga: “nga…”', contoh: 'بوڠا', contohRumi: 'bunga' },
-  { rumi: 'ny', jawi: 'ڽ', nama: 'nya', imej: '🦟', kunci: 'tiga titik di atas — nyamuk berbunyi “ngi…ngi”', contoh: 'ڽاموک', contohRumi: 'nyamuk' },
+  { rumi: 'ny', jawi: 'ڽ', nama: 'nya', imej: '🦟', kunci: 'tiga titik di atas — nyamuk berbunyi “ngi…ngi”', contoh: 'ڽاموق', contohRumi: 'nyamuk' },
   { rumi: 'sy', jawi: 'ش', nama: 'syin', imej: '🪙', kunci: 'tiga titik di atas — “syiling”', contoh: 'شريکت', contohRumi: 'syarikat' },
   { rumi: 'kh', jawi: 'خ', nama: 'kha', imej: '🗣️', kunci: 'satu titik di atas — bunyi dari tekak', contoh: 'خبر', contohRumi: 'khabar' },
   { rumi: 'gh', jawi: 'غ', nama: 'ghain', imej: '🌫️', kunci: 'satu titik di atas — bunyi lembut dari tekak', contoh: 'غاءيب', contohRumi: 'ghaib' },

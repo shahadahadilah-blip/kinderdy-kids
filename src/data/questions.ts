@@ -89,7 +89,7 @@ export function genNumbers(d: 1 | 2 | 3, kind: Question['kind']): Question | nul
   }
   if (d === 2) {
     const tens = rnd(1, 9) * 10
-    return mc(`Apakah nilai tempat bagi digit 1 dalam ${tens + 1}?`, ' puluh ', [' sa ', ' ratus ', ' ribu '], 'Digit di kiri sekali ialah puluh.', `${tens + 1} = ${tens} + 1. Digit 1 di kanan ialah sa.`, d)
+    return mc(`Apakah nilai tempat bagi digit 1 paling kanan dalam ${tens + 1}?`, 'sa', ['puluh', 'ratus', 'ribu'], 'Lihat digit paling kanan.', `${tens + 1} = ${tens} + 1. Digit 1 di kanan ialah sa.`, d)
   }
   const a = rnd(101, 899)
   return mc(`Nombor manakah lebih besar?`, String(a + 12), [String(a), String(a - 7), String(a + 5)], 'Bandingkan ratus dahulu.', `${a + 12} lebih besar daripada ${a}.`, d)
@@ -380,4 +380,17 @@ export function genRatio(d: 1 | 2 | 3, kind: Question['kind']): Question | null 
     hint: 'Bahagi jumlah guli dengan jumlah bahagian. Darab hasilnya dengan bilangan bahagian biru.',
     explain: `Satu bahagian = ${total} ÷ (${red} + ${blue}) = ${unit}. Guli biru = ${blue} × ${unit} = ${blue * unit} biji.`,
   }
+}
+
+export function genDecimal(d: 1 | 2 | 3, kind: Question['kind']): Question | null {
+  if (kind !== 'mc') return null
+  const scale = 10 ** d
+  const a = rnd(scale, 9 * scale)
+  const b = rnd(1, a - 1)
+  const add = Math.random() < 0.5
+  const result = add ? a + b : a - b
+  const fmt = (n: number) => (n / scale).toFixed(d)
+  const sum = fmt(a) + (add ? ' + ' : ' − ') + fmt(b)
+  return mc(sum + ' = ?', fmt(result), [result + 1, result - 1, result + scale].map(fmt),
+    'Susun titik perpuluhan selari sebelum mengira.', sum + ' = ' + fmt(result), d)
 }
