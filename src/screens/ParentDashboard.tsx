@@ -1,3 +1,4 @@
+import { ParentScreenTimePanel } from '../components/ScreenTimePanel'
 import { useState } from 'react'
 import { AGE_ICON, bandForAge } from '../config'
 import { ageAudit } from '../lib/contentApi'
@@ -42,6 +43,7 @@ export function ParentDashboard({ onClose, onLock }: { onClose: () => void; onLo
       </div>
 
       <div className="wrap stack" style={{ gap: 16, marginTop: 8 }}>
+        <ParentScreenTimePanel />
         <div className="card" style={{ padding: 16 }}>
           <div className="between" style={{ marginBottom: 10 }}>
             <h3 style={{ fontSize: 16 }}>Profil anak ({p.profiles.length})</h3>

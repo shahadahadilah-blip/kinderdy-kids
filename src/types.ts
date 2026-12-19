@@ -1,3 +1,4 @@
+import type { ScreenTime } from './lib/screenTime'
 export type ThemeId = 'junior' | 'explorer' | 'academy'
 
 export type Band = {
@@ -127,6 +128,7 @@ export type Progress = {
   lang: 'ms' | 'en'
   profiles: ChildProfile[]
   activeId: string | null
+  screenTime?: Record<string, ScreenTime>
   parent: ParentAuth | null
   audio: { music: boolean; sfx: boolean; voice: boolean }
   score: number
