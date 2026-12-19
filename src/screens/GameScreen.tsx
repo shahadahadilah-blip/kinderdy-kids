@@ -381,8 +381,8 @@ export function QuestionBody({
                   onAnswer(i === q.answer)
                 }}
               >
-                <span className="key">{'ABCD'[i]}</span>
-                <span>{o}</span>
+                {!q.letterTarget && <span className="key">{'ABCD'[i]}</span>}
+                <span style={q.letterTarget ? { fontSize: 36 } : undefined}>{o}</span>
                 {isCorrect && <span style={{ marginLeft: 'auto' }}>✓</span>}
               </button>
             )

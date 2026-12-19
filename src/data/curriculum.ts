@@ -254,7 +254,28 @@ const mathTopics: Topic[] = [
 
 /* ================= BAHASA MELAYU ================= */
 
+const alphabetGroups = ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVWXYZ']
+const alphabetExamples = ['🐔 ayam', '⚽ bola', '🐛 cacing', '🍃 daun', '🍎 epal', '📁 fail', '🐘 gajah', '🐯 harimau', '🐟 ikan', '⏰ jam', '🐱 kucing', '🕯️ lilin', '👁️ mata', '🍍 nanas', '🧠 otak', '🍌 pisang', 'qari', '🍞 roti', '🥛 susu', '🥚 telur', '🐍 ular', '🚐 van', '🎨 warna', 'xilofon', '🪀 yoyo', '🦓 zebra']
+const alphabetTopics: Topic[] = alphabetGroups.map(group => {
+  const letters = [...group]
+  const range = letters[0] + '–' + letters[letters.length - 1]
+  return {
+    id: 'abjad-' + group.toLowerCase(), title: 'Kenal huruf ' + range, icon: '🔤',
+    subtitle: 'Umur 4 tahun · Abjad', minutes: 3, status: 'live',
+    note: letters.map(letter => ({
+      kind: 'text', title: letter + '   ' + letter.toLowerCase(),
+      body: alphabetExamples[letter.charCodeAt(0) - 65],
+    })),
+    games: [G.quiz()], pool: letters.map(letter => ({
+      ...staticQ.mc('Cari huruf ' + letter, letter, letters.filter(other => other !== letter),
+        'Lihat bentuk huruf. Pilih yang sama.', 'Ini huruf ' + letter + '.', 1),
+      letterTarget: letter,
+    })),
+  }
+})
+
 const bmTopics: Topic[] = [
+  ...alphabetTopics,
   ...bahasa,
   {
     id: 'huruf-az', title: 'Huruf A–Z', subtitle: 'Kinderdy Junior · Bahasa Melayu', icon: '🔤',
@@ -495,9 +516,10 @@ export function topicsFor(world: World, age: number) {
       gen: visualCounting(limit),
     }))
   }
+  if (world.id === 'bm' && age === 4) return alphabetTopics
   const band = age >= 7 ? 'explorer' : 'junior'
   const year = age - 6
-  return world.topics.filter((t) =>
+  return world.topics.filter(t => !alphabetTopics.includes(t)).filter((t) =>
     band === 'junior' ? !t.years || t.years.includes(0) : !!t.years && t.years.includes(year),
   )
 }

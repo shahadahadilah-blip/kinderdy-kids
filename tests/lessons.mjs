@@ -11,6 +11,14 @@ try {
   const { JAWI_WORDS, jawiOf } = await load('data/jawi')
   const { JAWI_QUESTIONS } = await load('data/jawiQuestions')
   const { guardTopic } = await load('lib/contentApi')
+  const malay = WORLDS.find(world => world.id === 'bm')
+  const firstLetters = topicsFor(malay, 4)
+  assert.equal(firstLetters.flatMap(topic => topic.pool.map(q => q.letterTarget)).join(''), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+  for (const topic of firstLetters) {
+    assert(guardTopic(topic.id, 4).ok)
+    assert(!guardTopic(topic.id, 5).ok)
+    for (const q of topic.pool) assert.equal(q.options[q.answer], q.letterTarget)
+  }
   for (const [age, limit] of [[4, 5], [5, 10]]) {
     const maths = WORLDS.find(world => world.id === 'math')
     for (const topic of topicsFor(maths, age)) {
